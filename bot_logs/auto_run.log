@@ -379,3 +379,21 @@ Target portfolio:
 
 Orders (1 sells, 0 buys), held now $18.67:
   SELL DIA             $1.02 -> SUBMITTED a631ee3a-47e8-47a5-8631-05fc8ee1a6f5
+
+=== TREND MODE 2026-11-30 15:45:51 | market open: True | stake $19.00 (started $20.00) ===
+Signal date: 2026-11-27 | tranche rebalance on this signal: yes
+Target portfolio:
+  IEF    25.19%   $    4.79
+  XLF    10.92%   $    2.07
+  XLP    10.19%   $    1.94
+  XLV     9.62%   $    1.83
+  DIA     8.65%   $    1.64
+  XLB     7.41%   $    1.41
+  XLE     7.34%   $    1.39
+  XLY     6.18%   $    1.17
+  EFA     6.03%   $    1.15
+  XLU     5.73%   $    1.09
+  SPY     2.76%   $    0.52
+
+Orders (1 sells, 0 buys), held now $17.66:
+  SELL XLK    close position -> SUBMITTED 896eda79-d407-443b-88d3-9926d80f1e2f
