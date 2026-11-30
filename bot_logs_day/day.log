@@ -64,3 +64,53 @@
 2026-11-27 17:30:05 UTC ALEC triggered, BLOCK: 3 trades today, limit 3
 2026-11-27 17:55:00 UTC cancel limit order SEAT edacd5c7
 2026-11-27 20:51:24 UTC FLAT SEAT 3: accepted @ None
+2026-11-30 14:40:23 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-11-30 14:45:23 UTC scanner watchlist 2026-11-30 09:00 ET (2026-11-27 close): 476 setups
+2026-11-30 14:45:24 UTC settled cash 14.52; universe: 170 symbols priced $2.0-$14.23: BBD ITUB INFY POM AGNC BTG CTVA TME GDS GGB RETO INTR COMP HLN ABEV SBS ADT JBS KLAR SAN BB UUUU FLNC STNE LFST SMR MBLY WSE BNAI VOD CMPS RITM TAL UGP NUAI PAGS QFIN BKD HELP GT
+2026-11-30 14:50:04 UTC DJT TRIGGER 09:50 close 4.05 > range high 3.98; buy 3 ~4.05 stop 3.89 target 4.21 risk $0.48 (bound by cash)
+2026-11-30 14:50:08 UTC DJT order filled 3 @ 4.06
+2026-11-30 14:50:20 UTC PAGS TRIGGER 09:50 close 8.61 > range high 8.47; buy 1 ~8.61 stop 8.38 target 8.83 risk $0.23 (bound by cash)
+2026-11-30 14:50:23 UTC PAGS order filled 1 @ 8.61
+2026-11-30 14:55:03 UTC STNE triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 14:55:03 UTC USAS triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 14:55:03 UTC RUM triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 14:55:03 UTC SMR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 14:55:03 UTC BB triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 14:55:03 UTC DC triggered 09:50 at 4.04, skipped: ran away: 4.11 vs trigger 4.04
+2026-11-30 14:55:03 UTC TIGR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 14:55:03 UTC SBS triggered 09:55 at 5.41, skipped: stop too tight (0.03 a share)
+2026-11-30 14:55:03 UTC ELPC triggered 09:50 at 11.88, skipped: stop too tight (0.05 a share)
+2026-11-30 14:55:03 UTC GPK triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 14:55:03 UTC JBS triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:00:04 UTC MBLY triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:00:04 UTC GDS triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:05:04 UTC UUUU triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:05:04 UTC CRML triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:05:04 UTC MNR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:05:04 UTC CIG triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:05:04 UTC BULL triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:05:04 UTC GGB triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:10:03 UTC BTG triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:10:03 UTC TME triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:15:04 UTC ABEV triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:15:04 UTC FSCO triggered 10:15 at 5.22, skipped: stop too tight (0.02 a share)
+2026-11-30 15:15:04 UTC HLN triggered 10:15 at 9.38, skipped: stop too tight (0.03 a share)
+2026-11-30 15:20:04 UTC KLAR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:25:03 UTC WRD triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-11-30 15:35:03 UTC BORR TRIGGER 10:35 close 4.31 > range high 4.28; buy 2 ~4.32 stop 4.25 target 4.38 risk $0.14 (bound by cash)
+2026-11-30 15:35:06 UTC BORR order filled 2 @ 4.32
+2026-11-30 15:40:04 UTC PONY triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 15:45:04 UTC IEP triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 16:05:04 UTC FWDI triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 16:20:04 UTC NN triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 16:20:21 UTC SOUN triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 17:15:04 UTC WIT triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 17:30:04 UTC GILT triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 17:55:04 UTC VZLA triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 17:55:21 UTC GT triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 20:05:04 UTC COTY triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 20:05:21 UTC SAN triggered 15:05 at 11.84, skipped: stop too tight (0.03 a share)
+2026-11-30 20:20:04 UTC NWL triggered 15:20 at 6.02, skipped: stop too tight (0.03 a share)
+2026-11-30 20:20:04 UTC ITUB triggered, BLOCK: 3 trades today, limit 3
+2026-11-30 20:20:24 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-11-30 20:20:24 UTC day bot done
