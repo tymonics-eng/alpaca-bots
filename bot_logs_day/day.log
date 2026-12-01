@@ -173,3 +173,4 @@
 2026-12-01 18:20:03 UTC TRIP triggered, skipped: size 0, bound by cash (order $0.00 under $5)
 2026-12-01 20:20:21 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-01 20:20:21 UTC day bot done
+2026-12-01 20:50:20 UTC cancel limit order BW 1a971998
