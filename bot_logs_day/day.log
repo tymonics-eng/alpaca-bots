@@ -174,3 +174,23 @@
 2026-12-01 20:20:21 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-01 20:20:21 UTC day bot done
 2026-12-01 20:50:20 UTC cancel limit order BW 1a971998
+2026-12-02 14:40:21 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-02 14:45:21 UTC scanner watchlist 2026-12-02 09:00 ET (2026-12-01 close): 596 setups
+2026-12-02 14:45:23 UTC settled cash 3.95; universe: 60 symbols priced $2.0-$3.87: BIAF LAES RXRX GLAS BBAI SOUN PARA DNN GT CRML CADL XNDU TMC PONY UROY NB IEP TLRY WVE KOPN INHD GDRX NAUT TARA ELOG DGXX NNBR CCOI BKKT IMSR LRMR GSM PLTK SABS CRON PYXS ABEO NGEN XFOR PNNT
+2026-12-02 14:50:04 UTC CRML triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-02 14:50:04 UTC TLRY triggered, skipped: size 0, bound by cash (order $2.16 under $5)
+2026-12-02 14:50:04 UTC XNDU triggered, skipped: size 0, bound by cash (order $2.67 under $5)
+2026-12-02 14:50:04 UTC WVE triggered, skipped: size 0, bound by cash (order $3.29 under $5)
+2026-12-02 14:50:04 UTC NB triggered, skipped: size 0, bound by cash (order $2.91 under $5)
+2026-12-02 14:50:04 UTC RXRX triggered, skipped: size 0, bound by cash (order $3.42 under $5)
+2026-12-02 14:50:04 UTC UROY triggered, skipped: size 0, bound by cash (order $2.65 under $5)
+2026-12-02 14:50:04 UTC DNN triggered, skipped: size 0, bound by cash (order $2.10 under $5)
+2026-12-02 14:50:04 UTC CADL triggered, skipped: size 0, bound by cash (order $2.68 under $5)
+2026-12-02 14:50:04 UTC TMC triggered, skipped: size 0, bound by cash (order $2.48 under $5)
+2026-12-02 14:55:04 UTC SOUN triggered, skipped: size 0, bound by cash (order $3.12 under $5)
+2026-12-02 14:55:04 UTC BBAI triggered, skipped: size 0, bound by cash (order $2.07 under $5)
+2026-12-02 15:05:03 UTC IMSR triggered, skipped: size 0, bound by cash (order $2.67 under $5)
+2026-12-02 15:45:04 UTC LAES triggered, skipped: size 0, bound by cash (order $2.29 under $5)
+2026-12-02 19:25:04 UTC LRMR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-02 20:20:22 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-02 20:20:22 UTC day bot done
