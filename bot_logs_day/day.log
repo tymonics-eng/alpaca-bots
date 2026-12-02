@@ -194,3 +194,4 @@
 2026-12-02 19:25:04 UTC LRMR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
 2026-12-02 20:20:22 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-02 20:20:22 UTC day bot done
+2026-12-02 20:50:20 UTC flatten: nothing of the bot's is open
