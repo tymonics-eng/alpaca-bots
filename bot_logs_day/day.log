@@ -195,3 +195,20 @@
 2026-12-02 20:20:22 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-02 20:20:22 UTC day bot done
 2026-12-02 20:50:20 UTC flatten: nothing of the bot's is open
+2026-12-03 14:40:19 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-03 14:45:19 UTC scanner watchlist 2026-12-03 09:00 ET (2026-12-02 close): 580 setups
+2026-12-03 14:45:19 UTC settled cash 3.95; universe: 56 symbols priced $2.0-$3.87: VGAS LAES TWG BYAH GT BTQ BFRG SANA CADL JBI ALEC ARDX LWLG WTI LAR LXRX PONY TGEN AQST GDRX ISPC SIGA CTMX IEP RLMD HYLN RCKT AIOT TARA DUOT DGXX TNXP BKKT LRMR FF RSSS SY ENTX TLYS TBLA
+2026-12-03 14:50:04 UTC IEP triggered, skipped: size 0, bound by cash (order $2.79 under $5)
+2026-12-03 14:50:04 UTC SANA triggered, skipped: size 0, bound by cash (order $2.90 under $5)
+2026-12-03 14:55:03 UTC ARDX triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-03 15:00:04 UTC JBI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-03 15:00:04 UTC LXRX triggered, skipped: size 0, bound by cash (order $2.22 under $5)
+2026-12-03 15:15:03 UTC LAR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-03 15:20:03 UTC LWLG triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-03 15:35:03 UTC DGXX triggered, skipped: size 0, bound by cash (order $2.46 under $5)
+2026-12-03 15:35:03 UTC CADL triggered, skipped: size 0, bound by cash (order $2.80 under $5)
+2026-12-03 15:55:03 UTC GT triggered, skipped: size 0, bound by cash (order $3.11 under $5)
+2026-12-03 16:05:03 UTC PONY triggered, skipped: size 0, bound by cash (order $3.21 under $5)
+2026-12-03 20:20:03 UTC TLYS triggered, skipped: size 0, bound by cash (order $2.87 under $5)
+2026-12-03 20:20:19 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-03 20:20:19 UTC day bot done
