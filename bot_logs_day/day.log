@@ -213,3 +213,14 @@
 2026-12-03 20:20:19 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-03 20:20:19 UTC day bot done
 2026-12-03 20:50:25 UTC flatten: nothing of the bot's is open
+2026-12-04 14:40:17 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-04 14:45:17 UTC scanner watchlist 2026-12-04 09:00 ET (2026-12-03 close): 596 setups
+2026-12-04 14:45:18 UTC settled cash 3.95; universe: 53 symbols priced $2.0-$3.87: LAES BTQ FRMI GT CYPH XNDU LICN ARDX MPT ASPI CAPR XXI ISPC ALEC GTM SANA VGZ CADL PONY TLYS BRSP IEP DGXX CCCC CTMX LBGJ GDRX UIS TROX BKKT SDOT GAU MDXG BKYI LPL LRMR SAIQ MITT QTRX FINV
+2026-12-04 14:55:03 UTC GT triggered, skipped: size 0, bound by cash (order $3.49 under $5)
+2026-12-04 16:40:03 UTC LAES triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-04 16:40:03 UTC CADL triggered, skipped: size 0, bound by cash (order $3.04 under $5)
+2026-12-04 16:55:03 UTC GAU triggered, skipped: size 0, bound by cash (order $2.21 under $5)
+2026-12-04 17:00:03 UTC BTQ triggered, skipped: size 0, bound by cash (order $2.90 under $5)
+2026-12-04 19:10:03 UTC VGZ triggered, skipped: size 0, bound by cash (order $2.58 under $5)
+2026-12-04 20:20:18 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-04 20:20:18 UTC day bot done
