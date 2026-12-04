@@ -224,3 +224,4 @@
 2026-12-04 19:10:03 UTC VGZ triggered, skipped: size 0, bound by cash (order $2.58 under $5)
 2026-12-04 20:20:18 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-04 20:20:18 UTC day bot done
+2026-12-04 20:50:16 UTC flatten: nothing of the bot's is open
