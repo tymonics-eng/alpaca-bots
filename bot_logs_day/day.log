@@ -235,3 +235,4 @@
 2026-12-07 17:55:03 UTC MDXG triggered, skipped: size 0, bound by cash (order $2.90 under $5)
 2026-12-07 20:20:19 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-07 20:20:19 UTC day bot done
+2026-12-07 20:50:18 UTC flatten: nothing of the bot's is open
