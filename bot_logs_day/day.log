@@ -236,3 +236,12 @@
 2026-12-07 20:20:19 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-07 20:20:19 UTC day bot done
 2026-12-07 20:50:18 UTC flatten: nothing of the bot's is open
+2026-12-08 14:40:19 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-08 14:45:19 UTC scanner watchlist 2026-12-08 09:00 ET (2026-12-07 close): 380 setups
+2026-12-08 14:45:20 UTC settled cash 3.95; universe: 37 symbols priced $2.0-$3.87: LAES EPRX TWG BULL CRML FMC CSIQ XTND ASPI WIT IEP PONY NXDR FWDI GDRX NNBR XXI CADL OEC CCOI POWW MDXG ELOG ECC DUOT CURR MITT FF NGEN SSTK EH BNC BOLD RSSS TLYS EARN RGP
+2026-12-08 15:15:03 UTC WIT triggered, skipped: size 0, bound by cash (order $2.30 under $5)
+2026-12-08 15:20:03 UTC EPRX triggered, skipped: size 0, bound by cash (order $3.07 under $5)
+2026-12-08 15:30:03 UTC ASPI triggered, skipped: size 0, bound by cash (order $2.58 under $5)
+2026-12-08 17:55:03 UTC FMC triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-08 20:20:20 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-08 20:20:20 UTC day bot done
