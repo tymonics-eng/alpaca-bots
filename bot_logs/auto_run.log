@@ -492,3 +492,23 @@ Orders (1 sells, 3 buys), held now $16.54:
   BUY  IEF             $1.84 -> SUBMITTED 1110a56c-b32f-4ccc-bebf-3f729fed9fa9
   BUY  XLU             $1.03 -> SUBMITTED 18f21004-28a9-4b98-931b-229b18307ba6
   BUY  XLY             $1.05 -> SUBMITTED 36fd7156-36bf-434e-8c30-a9c0ad84ba47
+
+=== TREND MODE 2026-12-08 15:45:59 | market open: True | stake $18.90 (started $20.00) ===
+Signal date: 2026-12-07 | tranche rebalance on this signal: no
+Target portfolio:
+  IEF    29.14%   $    5.51
+  XLF    10.59%   $    2.00
+  XLP    10.09%   $    1.91
+  XLV     9.46%   $    1.79
+  XLE     7.33%   $    1.38
+  XLB     6.94%   $    1.31
+  XLY     5.81%   $    1.10
+  XLU     5.69%   $    1.08
+  DIA     5.46%   $    1.03
+  SPY     2.76%   $    0.52
+  EFA     2.75%   $    0.52
+  IWM     2.02%   $    0.38
+  XLI     1.97%   $    0.37
+
+Orders (0 sells, 0 buys), held now $18.88:
+  none: the portfolio is already within $1 of target.
