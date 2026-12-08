@@ -245,3 +245,4 @@
 2026-12-08 17:55:03 UTC FMC triggered, skipped: size 0, bound by cash (order $0.00 under $5)
 2026-12-08 20:20:20 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-08 20:20:20 UTC day bot done
+2026-12-08 20:50:18 UTC flatten: nothing of the bot's is open
