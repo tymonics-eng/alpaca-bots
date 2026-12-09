@@ -258,3 +258,4 @@
 2026-12-09 15:15:04 UTC ANNX triggered, skipped: size 0, bound by cash (order $2.50 under $5)
 2026-12-09 20:20:19 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-09 20:20:19 UTC day bot done
+2026-12-09 20:50:20 UTC flatten: nothing of the bot's is open
