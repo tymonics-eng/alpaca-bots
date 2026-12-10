@@ -259,3 +259,12 @@
 2026-12-09 20:20:19 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-09 20:20:19 UTC day bot done
 2026-12-09 20:50:20 UTC flatten: nothing of the bot's is open
+2026-12-10 14:40:18 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-10 14:45:18 UTC scanner watchlist 2026-12-10 09:00 ET (2026-12-09 close): 605 setups
+2026-12-10 14:45:18 UTC settled cash 3.95; universe: 45 symbols priced $2.0-$3.87: SMR AMC NIO FRMI GDHG CRML COTY ANNX COUR BDN XTND PCT IEP PONY EPRX FWDI JBI IMSR LAR SMX ELOG BUR ACRS VVR XXI PLX CERS CADL DUOT CCOI GDRX OEC BNC SIGA POWW MDXG FF TLYS RCKT SSTK
+2026-12-10 14:50:03 UTC CRML triggered, skipped: size 0, bound by cash (order $2.56 under $5)
+2026-12-10 14:50:03 UTC NIO triggered, skipped: size 0, bound by cash (order $2.44 under $5)
+2026-12-10 14:55:03 UTC ANNX triggered, skipped: size 0, bound by cash (order $2.58 under $5)
+2026-12-10 15:25:03 UTC AMC triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-10 20:20:18 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-10 20:20:18 UTC day bot done
