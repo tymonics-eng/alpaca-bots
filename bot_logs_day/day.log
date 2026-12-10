@@ -268,3 +268,4 @@
 2026-12-10 15:25:03 UTC AMC triggered, skipped: size 0, bound by cash (order $0.00 under $5)
 2026-12-10 20:20:18 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-10 20:20:18 UTC day bot done
+2026-12-10 20:50:20 UTC flatten: nothing of the bot's is open
