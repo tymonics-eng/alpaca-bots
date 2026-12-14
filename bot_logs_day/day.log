@@ -284,3 +284,20 @@
 2026-12-11 20:20:19 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-11 20:20:19 UTC day bot done
 2026-12-11 20:50:19 UTC flatten: nothing of the bot's is open
+2026-12-14 14:40:19 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-14 14:45:19 UTC scanner watchlist 2026-12-14 09:00 ET (2026-12-11 close): 702 setups
+2026-12-14 14:45:22 UTC settled cash 3.95; universe: 41 symbols priced $2.0-$3.87: CABO NIO AUR JBLU SMR SFIX CNEY IMSR FISN NXDR CRML IEP GTM FWDI SANA BRSP BNC ELOG CVGI PONY WTI SABS PLX MDXG CRBP SPRY DBI OEC ZSQR DLTH CADL PDYN JRVR ANNA FINV VATE RILY NTHI SRI VVR
+2026-12-14 14:50:04 UTC FINV triggered, skipped: size 0, bound by cash (order $3.23 under $5)
+2026-12-14 14:50:04 UTC NXDR triggered, skipped: size 0, bound by cash (order $2.37 under $5)
+2026-12-14 14:50:04 UTC NIO triggered, skipped: size 0, bound by cash (order $2.86 under $5)
+2026-12-14 14:50:04 UTC BRSP triggered, skipped: size 0, bound by cash (order $3.29 under $5)
+2026-12-14 14:50:04 UTC AUR triggered, skipped: size 0, bound by cash (order $3.52 under $5)
+2026-12-14 14:50:04 UTC GTM triggered, skipped: size 0, bound by cash (order $2.71 under $5)
+2026-12-14 14:50:04 UTC FWDI triggered, skipped: size 0, bound by cash (order $2.74 under $5)
+2026-12-14 14:55:04 UTC IMSR triggered, skipped: size 0, bound by cash (order $2.58 under $5)
+2026-12-14 15:00:05 UTC SANA triggered, skipped: size 0, bound by cash (order $2.47 under $5)
+2026-12-14 15:05:04 UTC ELOG triggered, skipped: size 0, bound by cash (order $2.69 under $5)
+2026-12-14 15:20:05 UTC BNC triggered, skipped: size 0, bound by cash (order $2.46 under $5)
+2026-12-14 17:05:05 UTC CVGI triggered, skipped: size 0, bound by cash (order $2.54 under $5)
+2026-12-14 20:20:20 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-14 20:20:20 UTC day bot done
