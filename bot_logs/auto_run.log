@@ -592,3 +592,21 @@ Orders (2 sells, 1 buys), held now $18.55:
   SELL DIA             $1.33 -> SUBMITTED ab9bc9ee-86af-4f1b-a0ed-85edd7eabc93
   SELL SPY    close position -> SUBMITTED 4516e1b3-ffc6-4702-aad7-350fd45db416
   BUY  IEF             $2.42 -> SUBMITTED a2159eda-1da3-446d-b349-471847146a8c
+
+=== TREND MODE 2026-12-15 15:45:58 | market open: True | stake $18.41 (started $20.00) ===
+Signal date: 2026-12-14 | tranche rebalance on this signal: no
+Target portfolio:
+  IEF    42.69%   $    7.86
+  XLP    10.06%   $    1.85
+  XLV     9.40%   $    1.73
+  XLF     8.10%   $    1.49
+  XLE     7.15%   $    1.32
+  XLB     6.47%   $    1.19
+  XLU     5.69%   $    1.05
+  XLY     3.81%   $    0.70
+  DIA     2.65%   $    0.49
+  IWM     2.02%   $    0.37
+  XLI     1.97%   $    0.36
+
+Orders (0 sells, 0 buys), held now $18.25:
+  none: the portfolio is already within $1 of target.
