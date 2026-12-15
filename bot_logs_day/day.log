@@ -313,3 +313,5 @@
 2026-12-15 18:10:04 UTC FWDI triggered, skipped: size 0, bound by cash (order $2.56 under $5)
 2026-12-15 20:20:29 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-15 20:20:29 UTC day bot done
+2026-12-15 20:50:52 UTC FLAT BW 2: filled @ 3.85 (flat by close)
+2026-12-15 20:51:04 UTC FLAT PAGS 1: filled @ 7.36 (flat by close)
