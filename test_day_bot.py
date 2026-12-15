@@ -1,5 +1,5 @@
 """Offline tests for day_bot.py rules. Run: python3 -m unittest test_day_bot -v"""
-import unittest
+import unittest, unittest.mock
 from datetime import datetime, timedelta, date
 import day_bot as d
 
@@ -150,6 +150,82 @@ class Scanner(unittest.TestCase):
         self.assertEqual(d.scanner_symbols("/nonexistent/watchlist.json", date(2026, 11, 27))[0], [])
     def test_replay_accepts_any_date(self):
         self.assertEqual(d.scanner_symbols(self._w("2026-11-20T14:05:00Z"))[0], ["NU", "F"])
+
+class FakeBroker:
+    """Just enough of Alpaca for flatten(): cancelling one bracket leg cancels its pair, and shares stay
+    reserved (qty_available 0) for a couple of polls after the cancel, so an early sell is refused (403)."""
+    def __init__(self, positions, orders, is_open=True):
+        self.pos = {s: {"symbol": s, "qty": str(q), "qty_available": "0" if any(o["symbol"] == s and any(x["status"] in d.OPEN for x in o["legs"]) for o in orders) else str(q)}
+                    for s, q in positions.items()}
+        self.orders, self.is_open, self.sold, self.release_in = orders, is_open, [], {}
+    def __call__(self, method, url, body=None, params=None):
+        if url == "/clock": return {"is_open": self.is_open}
+        if url == "/orders" and method == "GET":
+            if params.get("status") == "open":
+                return [o for o in self.orders if o["symbol"] == params["symbols"] and any(x["status"] in d.OPEN for x in o["legs"])]
+            return self.orders
+        if url.startswith("/orders/") and method == "DELETE":
+            oid = url.split("/")[-1]
+            for o in self.orders:
+                if any(x["id"] == oid for x in o["legs"]):
+                    for x in o["legs"]: x["status"] = "canceled"          # OCO: both legs go
+                    self.release_in[o["symbol"]] = 2
+            return {}
+        if url == "/positions": return list(self.pos.values())
+        if url.startswith("/positions/"):
+            sym = url.split("/")[-1]; p = self.pos.get(sym)
+            if method == "GET":
+                if p and self.release_in.get(sym) is not None:
+                    self.release_in[sym] -= 1
+                    if self.release_in[sym] <= 0: p["qty_available"] = p["qty"]
+                return p
+            if p is None: return None
+            if float(p["qty_available"]) < float(p["qty"]): raise RuntimeError("403 insufficient qty available for order")
+            self.sold.append(sym); del self.pos[sym]; return {"id": "sell-" + sym}
+        raise AssertionError(f"unexpected {method} {url}")
+
+def bracket(day, sym, legs_open=True):
+    st = "new" if legs_open else "canceled"
+    return {"client_order_id": d.client_id(day, sym, 0.3), "symbol": sym, "side": "buy", "status": "filled",
+            "legs": [{"id": sym + "-tp", "symbol": sym, "type": "limit", "status": st},
+                     {"id": sym + "-sl", "symbol": sym, "type": "stop", "status": "held" if legs_open else "canceled"}]}
+
+class Flatten(unittest.TestCase):
+    def setUp(self):
+        self.logs = []
+        self.p = [unittest.mock.patch.object(d, "log", lambda *a: self.logs.append(" ".join(map(str, a)))),
+                  unittest.mock.patch.object(d, "record", lambda row: None),
+                  unittest.mock.patch.object(d.time, "sleep", lambda s: None),
+                  unittest.mock.patch.object(d, "wait_fill", lambda oid: {"status": "filled", "filled_avg_price": "1.00"})]
+        for x in self.p: x.start()
+        for x in self.p: self.addCleanup(x.stop)
+    def run_with(self, fake, **kw):
+        with unittest.mock.patch.object(d, "call", fake): d.flatten(date(2026, 12, 15), True, **kw)
+
+    def test_todays_bracket_is_sold_after_its_legs_release(self):   # the Nov 30 / Dec 1 crash
+        fake = FakeBroker({"BW": 2}, [bracket(date(2026, 12, 15), "BW")])
+        self.run_with(fake)
+        self.assertEqual(fake.sold, ["BW"]); self.assertFalse(any("ERROR" in l for l in self.logs))
+
+    def test_leftovers_from_earlier_days_are_closed(self):          # PAGS and BW, stuck since Nov 30 / Dec 1
+        fake = FakeBroker({"PAGS": 1, "BW": 2}, [bracket(date(2026, 11, 30), "PAGS", False), bracket(date(2026, 12, 1), "BW", False)])
+        self.run_with(fake)
+        self.assertEqual(sorted(fake.sold), ["BW", "PAGS"])
+
+    def test_morning_cleanup_leaves_todays_trade_alone(self):
+        fake = FakeBroker({"PAGS": 1, "NU": 3}, [bracket(date(2026, 11, 30), "PAGS", False), bracket(date(2026, 12, 15), "NU")])
+        self.run_with(fake, only_older=True)
+        self.assertEqual(fake.sold, ["PAGS"]); self.assertIn("NU", fake.pos)
+
+    def test_other_holdings_are_never_touched(self):
+        fake = FakeBroker({"QQQ": 1}, [])
+        self.run_with(fake)
+        self.assertEqual(fake.sold, [])
+
+    def test_no_market_sells_after_the_close(self):
+        fake = FakeBroker({"PAGS": 1}, [bracket(date(2026, 11, 30), "PAGS", False)], is_open=False)
+        self.run_with(fake)
+        self.assertEqual(fake.sold, []); self.assertTrue(any("market closed" in l for l in self.logs))
 
 if __name__ == "__main__":
     unittest.main()

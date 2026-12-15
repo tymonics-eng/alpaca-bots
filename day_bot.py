@@ -250,25 +250,73 @@ def wait_fill(oid):
         time.sleep(2)
     return call("GET", f"/orders/{oid}")
 
-def flatten(day, live):
-    mine = today_orders(day)
-    syms = {parse_client_id(o["client_order_id"])[1] for o in mine if parse_client_id(o["client_order_id"])}
-    pos = {p["symbol"]: p for p in (call("GET", "/positions") or []) if p["symbol"] in syms}
-    open_ids = []
-    for o in mine:
+def bot_orders(day, days_back=21):
+    """Every order the bot sent in the last few weeks (client_order_id dtb-...), newest first, legs nested."""
+    since = datetime(day.year, day.month, day.day, tzinfo=ET) - timedelta(days=days_back)
+    os_ = call("GET", "/orders", params={"status": "all", "after": since.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+                                          "nested": "true", "limit": 500}) or []
+    return [o for o in os_ if parse_client_id(o.get("client_order_id"))]
+
+OPEN = ("new", "accepted", "held", "pending_new", "partially_filled", "accepted_for_bidding", "pending_replace")
+
+def cancel_open(sym, live):
+    """Cancel every open order (bracket legs included) on one symbol the bot traded."""
+    n = 0
+    for o in call("GET", "/orders", params={"status": "open", "nested": "true", "symbols": sym}) or []:
         for x in [o] + (o.get("legs") or []):
-            if x.get("status") in ("new", "accepted", "held", "pending_new", "partially_filled"): open_ids.append((x["id"], x["symbol"], x.get("type")))
-    if not pos and not open_ids: log("flatten: nothing of the bot's is open"); return
-    for oid, sym, typ in open_ids:
-        if live: call("DELETE", f"/orders/{oid}")
-        log(("" if live else "DRY: would ") + f"cancel {typ} order {sym} {oid[:8]}")
-    if live and open_ids: time.sleep(2)
-    for sym, p in pos.items():
-        if not live: log(f"DRY: would sell {p['qty']} {sym} at market"); continue
-        o = call("DELETE", f"/positions/{sym}")
+            if x.get("status") in OPEN:
+                if live:
+                    try: call("DELETE", f"/orders/{x['id']}")
+                    except RuntimeError as e: log(f"cancel {sym} {x['id'][:8]} failed: {e}")
+                log(("" if live else "DRY: would ") + f"cancel {x.get('type')} order {sym} {x['id'][:8]}"); n += 1
+    return n
+
+def close_position(sym, qty, live, note, tries=4, wait_s=30):
+    """Sell a whole position at market. Cancelling one bracket leg makes Alpaca cancel the other; the shares stay
+    reserved until both are gone, so wait for qty_available before selling, and retry if the sell is refused."""
+    if not live: log(f"DRY: would sell {qty} {sym} at market ({note})"); return True
+    for k in range(tries):
+        cancel_open(sym, live)
+        for _ in range(wait_s // 2):
+            p = call("GET", f"/positions/{sym}")
+            if p is None: log(f"FLAT {sym}: position already gone"); return True
+            if float(p.get("qty_available") or 0) >= float(p["qty"]): break
+            time.sleep(2)
+        try:
+            o = call("DELETE", f"/positions/{sym}")
+        except RuntimeError as e:
+            log(f"sell {sym} refused (try {k + 1}/{tries}): {e}"); time.sleep(3); continue
         o = wait_fill(o["id"]) if o and "id" in o else o
-        log(f"FLAT {sym} {p['qty']}: {o.get('status') if o else '?'} @ {o.get('filled_avg_price') if o else ''}")
-        record([sym, "sell", p["qty"], "", "", "", "", o.get("status") if o else "?", o.get("filled_avg_price") if o else "", "flat by close"])
+        log(f"FLAT {sym} {qty}: {o.get('status') if o else '?'} @ {o.get('filled_avg_price') if o else ''} ({note})")
+        record([sym, "sell", qty, "", "", "", "", o.get("status") if o else "?", o.get("filled_avg_price") if o else "", note])
+        return True
+    log(f"ERROR: could not close {sym} after {tries} tries; it stays open until the next run")
+    return False
+
+def flatten(day, live, only_older=False):
+    """Close every position the bot opened (today's, and any left over from earlier days). Only while the market
+    is open: a market sell sent after the close would wait for the next open."""
+    mine = bot_orders(day)
+    today_tag = f"{day:%Y%m%d}"
+    syms = {}
+    for o in mine:
+        d_, sym, _ = parse_client_id(o["client_order_id"])
+        syms.setdefault(sym, set()).add(d_)
+    if only_older: syms = {s: ds for s, ds in syms.items() if any(d_ != today_tag for d_ in ds)}
+    pos = {p["symbol"]: p for p in (call("GET", "/positions") or []) if p["symbol"] in syms}
+    if only_older:   # a symbol also bought today keeps today's bracket; leave it to the end-of-day close
+        pos = {s: p for s, p in pos.items() if today_tag not in syms[s]}
+    label = "left over from an earlier day" if only_older else "flat by close"
+    if not pos:
+        if not only_older: [cancel_open(s, live) for s in syms if today_tag in syms[s]]
+        log("flatten: nothing of the bot's is open" if not only_older else "no leftover positions from earlier days"); return
+    clock = call("GET", "/clock")
+    if not clock.get("is_open"):
+        held = ", ".join(sym + " " + str(p["qty"]) for sym, p in pos.items())
+        log(f"market closed: {held} stay open; the next trade run closes them after the open"); return
+    for sym, p in pos.items():
+        older = sorted(d_ for d_ in syms[sym] if d_ != today_tag)
+        close_position(sym, p["qty"], live, label + (f" (bought {older[-1]})" if older and only_older else ""))
 
 def trade(cfg, live):
     started = datetime.now(ET); day = started.date()
@@ -279,10 +327,17 @@ def trade(cfg, live):
     stop_at = min(t["flat_by"], started + timedelta(minutes=cfg["max_run_minutes"]))
     log(f"day bot start live={live} close={cl:%H:%M} entries {t['first_entry']:%H:%M}-{t['last_entry']:%H:%M} flat_by {t['flat_by']:%H:%M} ET")
     if not clock["is_open"] and started > cl: log("market already closed"); return
-    syms, tried = None, set()
+    syms, tried, cleaned = None, set(), False
     while True:
         now = datetime.now(ET)
-        if now >= t["flat_by"]: flatten(day, live); break
+        if now >= t["flat_by"]:
+            try: flatten(day, live)
+            except RuntimeError as e: log("ERROR in end-of-day close:", e)
+            break
+        if not cleaned and now >= t["open"] + timedelta(minutes=1):
+            try: flatten(day, live, only_older=True)
+            except RuntimeError as e: log("ERROR closing leftovers:", e)
+            cleaned = True
         if now >= stop_at: log("run budget reached; brackets stay at the broker, the flatten job closes the rest"); break
         if now < t["open"] + timedelta(minutes=cfg["or_minutes"]) or now > t["last_entry"] + timedelta(minutes=5):
             time.sleep(min(cfg["poll_seconds"], max(5, (stop_at - now).total_seconds()))); continue
@@ -424,6 +479,9 @@ if __name__ == "__main__":
     if a.yahoo and not (a.symbols and a.close): ap.error("--yahoo needs --symbols and --close")
     if a.replay: replay(cfg, date.fromisoformat(a.replay), [s.strip().upper() for s in a.symbols.split(",")] if a.symbols else None,
                         "yahoo" if a.yahoo else "alpaca", a.close, a.cash)
-    elif a.mode == "trade": trade(cfg, a.live)
-    elif a.mode == "flatten": flatten(datetime.now(ET).date(), a.live)
+    elif a.mode in ("trade", "flatten"):
+        try:
+            trade(cfg, a.live) if a.mode == "trade" else flatten(datetime.now(ET).date(), a.live)
+        except Exception:
+            import traceback; log(f"CRASH in mode {a.mode}:\n" + traceback.format_exc()); raise
     else: ap.error("pass --mode trade, --mode flatten or --replay DATE")
