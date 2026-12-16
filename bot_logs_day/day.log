@@ -315,3 +315,52 @@
 2026-12-15 20:20:29 UTC day bot done
 2026-12-15 20:50:52 UTC FLAT BW 2: filled @ 3.85 (flat by close)
 2026-12-15 20:51:04 UTC FLAT PAGS 1: filled @ 7.36 (flat by close)
+2026-12-16 14:40:28 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-16 14:40:29 UTC no leftover positions from earlier days
+2026-12-16 14:45:29 UTC scanner watchlist 2026-12-16 09:00 ET (2026-12-15 close): 580 setups
+2026-12-16 14:45:31 UTC settled cash 18.99; universe: 229 symbols priced $2.0-$18.61: PCG HBAN PATH KEY ERAS BMNR LAES PPCB PBR NWGL CPNG VG FIG BB ARCC SKYD TKC M HIMS ACI LYG TME IACQ VLY FLG CTVA JBS YAAS FNB FRVO AMC BBWI VOD KLAR MUFG SMR EBC IAG GENI BRBR
+2026-12-16 14:50:06 UTC M TRIGGER 09:50 close 17.70 > range high 17.57; buy 1 ~17.72 stop 17.48 target 17.96 risk $0.24 (bound by position cap)
+2026-12-16 14:50:09 UTC M order filled 1 @ 17.73
+2026-12-16 14:50:21 UTC IBRX triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 14:50:21 UTC AVTR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 14:50:21 UTC VZLA triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 14:50:21 UTC NHP triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 14:50:21 UTC CRK triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 14:50:21 UTC GNW triggered 09:50 at 6.83, skipped: stop too tight (0.03 a share)
+2026-12-16 14:50:21 UTC VOD triggered 09:50 at 15.11, skipped: stop too tight (0.03 a share)
+2026-12-16 14:55:04 UTC CCOI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:00:05 UTC FLO triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:00:05 UTC CXM triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:05:05 UTC ALVO triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:05:05 UTC BRBR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:05:05 UTC IMMR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:05:05 UTC VLY triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:05:05 UTC LYG triggered 10:05 at 4.46, skipped: stop too tight (0.01 a share)
+2026-12-16 15:15:05 UTC OI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:20:05 UTC CTVA triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:20:05 UTC HBAN triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:25:05 UTC BBWI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:25:05 UTC RDY triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:30:06 UTC ARCC triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:45:06 UTC JBS triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 15:45:06 UTC IRT triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 16:50:05 UTC MUFG triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 16:50:05 UTC PATH triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 16:50:05 UTC FRVO triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 16:55:06 UTC CPNG triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 17:10:05 UTC XIFR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 17:50:06 UTC IAG triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 18:50:06 UTC FIG triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 18:50:06 UTC FNB triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 19:10:06 UTC GENI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 19:10:06 UTC ASST triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 19:15:06 UTC AI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 19:30:07 UTC IMSR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 19:35:06 UTC KEY triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 20:00:07 UTC HIMS triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 20:05:06 UTC VG TRIGGER 15:05 close 10.34 > range high 10.31; buy 1 ~10.34 stop 10.20 target 10.47 risk $0.14 (bound by position cap)
+2026-12-16 20:05:10 UTC VG order filled 1 @ 10.33
+2026-12-16 20:05:23 UTC BMNR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 20:05:23 UTC HOPE triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-16 20:20:29 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-16 20:20:29 UTC day bot done
