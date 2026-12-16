@@ -364,3 +364,5 @@
 2026-12-16 20:05:23 UTC HOPE triggered, skipped: size 0, bound by cash (order $0.00 under $5)
 2026-12-16 20:20:29 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-16 20:20:29 UTC day bot done
+2026-12-16 20:50:18 UTC cancel limit order VG c1b828b2
+2026-12-16 20:50:47 UTC FLAT VG 1: filled @ 10.36 (flat by close)

@@ -12,3 +12,4 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-15T20:51:04+00:00,PAGS,sell,1,,,,,filled,7.36,flat by close
 2026-12-16T14:50:09+00:00,M,buy,1,17.72,17.48,17.96,0.24,filled,17.73,position cap
 2026-12-16T20:05:10+00:00,VG,buy,1,10.34,10.2,10.47,0.14,filled,10.33,position cap
+2026-12-16T20:50:47+00:00,VG,sell,1,,,,,filled,10.36,flat by close
