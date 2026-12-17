@@ -13,3 +13,6 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-16T14:50:09+00:00,M,buy,1,17.72,17.48,17.96,0.24,filled,17.73,position cap
 2026-12-16T20:05:10+00:00,VG,buy,1,10.34,10.2,10.47,0.14,filled,10.33,position cap
 2026-12-16T20:50:47+00:00,VG,sell,1,,,,,filled,10.36,flat by close
+2026-12-17T14:50:06+00:00,CIFR,buy,1,7.93,7.4,8.47,0.54,filled,7.88,max loss
+2026-12-17T14:50:24+00:00,CTVA,buy,1,7.75,7.6,7.89,0.14,filled,7.73,cash
+2026-12-17T20:05:07+00:00,CXM,buy,3,5.68,5.63,5.74,0.18,filled,5.69,position cap
