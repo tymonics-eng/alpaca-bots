@@ -472,3 +472,5 @@
 2026-12-17 20:05:07 UTC CXM order filled 3 @ 5.69
 2026-12-17 20:20:18 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-17 20:20:18 UTC day bot done
+2026-12-17 20:50:19 UTC cancel limit order CXM 15c66147
+2026-12-17 20:50:55 UTC FLAT CXM 3: filled @ 5.63 (flat by close)
