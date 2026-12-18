@@ -17,3 +17,5 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-17T14:50:24+00:00,CTVA,buy,1,7.75,7.6,7.89,0.14,filled,7.73,cash
 2026-12-17T20:05:07+00:00,CXM,buy,3,5.68,5.63,5.74,0.18,filled,5.69,position cap
 2026-12-17T20:50:55+00:00,CXM,sell,3,,,,,filled,5.63,flat by close
+2026-12-18T14:50:07+00:00,EVLV,buy,3,5.93,5.75,6.11,0.54,filled,5.94,position cap
+2026-12-18T15:15:07+00:00,SMR,buy,6,2.77,2.66,2.88,0.66,filled,2.77,position cap
