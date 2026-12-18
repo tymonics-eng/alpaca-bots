@@ -647,3 +647,4 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TimeoutError: The read operation timed out
 
+2026-12-18 20:50:26 UTC flatten: nothing of the bot's is open
