@@ -724,3 +724,4 @@ TimeoutError: The read operation timed out
 2026-12-21 20:00:05 UTC PL triggered, BLOCK: 3 trades today, limit 3
 2026-12-21 20:20:23 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-21 20:20:23 UTC day bot done
+2026-12-21 20:50:42 UTC flatten: nothing of the bot's is open
