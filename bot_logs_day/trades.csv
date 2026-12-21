@@ -19,3 +19,6 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-17T20:50:55+00:00,CXM,sell,3,,,,,filled,5.63,flat by close
 2026-12-18T14:50:07+00:00,EVLV,buy,3,5.93,5.75,6.11,0.54,filled,5.94,position cap
 2026-12-18T15:15:07+00:00,SMR,buy,6,2.77,2.66,2.88,0.66,filled,2.77,position cap
+2026-12-21T14:50:10+00:00,STLA,buy,6,3.02,2.98,3.06,0.24,filled,3.03,position cap
+2026-12-21T15:00:20+00:00,BIOA,buy,2,6.55,6.36,6.74,0.38,filled,6.6,position cap
+2026-12-21T15:05:08+00:00,NUVB,buy,1,5.47,5.35,5.59,0.12,filled,5.47,cash
