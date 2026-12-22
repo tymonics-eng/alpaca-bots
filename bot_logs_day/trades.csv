@@ -22,3 +22,6 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-21T14:50:10+00:00,STLA,buy,6,3.02,2.98,3.06,0.24,filled,3.03,position cap
 2026-12-21T15:00:20+00:00,BIOA,buy,2,6.55,6.36,6.74,0.38,filled,6.6,position cap
 2026-12-21T15:05:08+00:00,NUVB,buy,1,5.47,5.35,5.59,0.12,filled,5.47,cash
+2026-12-22T14:50:06+00:00,AGLT,buy,1,16.35,15.7,17.0,0.65,filled,16.25,max loss
+2026-12-22T14:55:10+00:00,AI,buy,3,4.91,4.83,4.99,0.24,filled,4.91,position cap
+2026-12-22T18:05:09+00:00,VISN,buy,4,4.57,4.51,4.62,0.24,filled,4.57,position cap

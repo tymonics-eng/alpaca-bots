@@ -725,3 +725,38 @@ TimeoutError: The read operation timed out
 2026-12-21 20:20:23 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-21 20:20:23 UTC day bot done
 2026-12-21 20:50:42 UTC flatten: nothing of the bot's is open
+2026-12-22 14:40:24 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-22 14:40:24 UTC no leftover positions from earlier days
+2026-12-22 14:45:24 UTC scanner watchlist 2026-12-22 09:00 ET (2026-12-21 close): 603 setups
+2026-12-22 14:45:27 UTC settled cash 19.96; universe: 268 symbols priced $2.0-$19.56: F RKT RIVN CSBR NOK ONDS BB XE PL PBR CAG NLY CARS CPNG BBWI PATH AGLT COMP XPEV STWD EXK LEGN INFQ FNB UPST SOUN BKD RITM EBC GENI VOD RYN LBTYA PWP RUN AMPX FLO TDOC HSAI NG
+2026-12-22 14:50:05 UTC AGLT TRIGGER 09:50 close 16.35 > range high 16.16; buy 1 ~16.35 stop 15.70 target 17.00 risk $0.65 (bound by max loss)
+2026-12-22 14:50:06 UTC AGLT order filled 1 @ 16.25
+2026-12-22 14:50:21 UTC HSAI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 14:50:21 UTC BORR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 14:50:21 UTC FLO triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 14:50:21 UTC TAC triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 14:50:21 UTC PWP triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 14:50:21 UTC XPEV triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 14:55:05 UTC AI TRIGGER 09:55 close 4.91 > range high 4.87; buy 3 ~4.91 stop 4.83 target 4.99 risk $0.24 (bound by position cap)
+2026-12-22 14:55:10 UTC AI order filled 3 @ 4.91
+2026-12-22 15:00:08 UTC EC triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 15:00:08 UTC RUN triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 15:00:08 UTC BILI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 15:05:05 UTC COUR triggered, skipped: size 0, bound by cash (order $4.18 under $5)
+2026-12-22 15:05:05 UTC SATL triggered, skipped: size 0, bound by cash (order $3.08 under $5)
+2026-12-22 15:10:06 UTC RITM triggered 10:10 at 8.60, skipped: stop too tight (0.04 a share)
+2026-12-22 15:10:06 UTC AMPX triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 15:10:06 UTC EXK triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 15:15:06 UTC FWDI triggered, skipped: size 0, bound by cash (order $2.59 under $5)
+2026-12-22 15:15:06 UTC XE triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 15:20:05 UTC LPTH triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 15:20:05 UTC IBRX triggered, skipped: size 0, bound by cash (order $3.99 under $5)
+2026-12-22 15:20:05 UTC BB triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 15:40:05 UTC PBR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 15:55:05 UTC QFIN triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 16:20:05 UTC F triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-22 17:55:05 UTC SHC triggered 12:55 at 17.18, skipped: stop too tight (0.09 a share)
+2026-12-22 18:05:06 UTC VISN TRIGGER 13:05 close 4.57 > range high 4.56; buy 4 ~4.57 stop 4.51 target 4.62 risk $0.24 (bound by position cap)
+2026-12-22 18:05:09 UTC VISN order filled 4 @ 4.57
+2026-12-22 20:20:24 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-22 20:20:24 UTC day bot done
