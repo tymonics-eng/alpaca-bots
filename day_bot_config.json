@@ -16,7 +16,7 @@
   "flat_by": "15:55",
   "min_price": 2.0,
   "max_price": 1000,
-  "min_risk_pct": 0.5,
+  "min_risk_pct": 5,
   "max_chase_r": 0.5,
   "universe_top": 100,
   "min_or_volume": 5000,
