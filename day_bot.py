@@ -27,6 +27,7 @@ TR = "https://paper-api.alpaca.markets/v2"     # paper only, on purpose
 DATA = "https://data.alpaca.markets"
 PREFIX = "dtb"
 DEFAULTS = {
+    "trading_enabled": True,
     "budget": 21.20, "cash_buffer_pct": 10, "max_position_pct": 75, "max_order_usd": 16, "min_order_usd": 5,
     "max_loss_per_trade_usd": 1.0, "max_daily_loss_usd": 2.0, "max_trades_per_day": 3, "min_reward_risk": 1.0,
     "target_r": 1.0, "or_minutes": 15, "no_entries_before": "09:45", "no_entries_after": "15:30", "flat_by": "15:55",
@@ -347,6 +348,7 @@ def trade(cfg, live):
             try: flatten(day, live, only_older=True)
             except RuntimeError as e: log("ERROR closing leftovers:", e)
             cleaned = True
+            if not cfg["trading_enabled"]: log("paused in the settings: no new trades today"); break
         if now >= stop_at: log("run budget reached; brackets stay at the broker, the flatten job closes the rest"); break
         if now < t["open"] + timedelta(minutes=cfg["or_minutes"]) or now > t["last_entry"] + timedelta(minutes=5):
             time.sleep(min(cfg["poll_seconds"], max(5, (stop_at - now).total_seconds()))); continue
@@ -376,6 +378,30 @@ def next_check(now, cfg):
             c = base + timedelta(minutes=5 * k, seconds=off)
             if c > now: return c
     return now + timedelta(seconds=60)
+
+def build_state(since="2026-11-27"):
+    """What the dashboard shows and day.log cannot: balance, open positions, every fill, equity at each close."""
+    a = call("GET", "/account"); fills, token = [], None
+    while True:
+        p = {"after": since, "direction": "asc", "page_size": 100}
+        if token: p["page_token"] = token
+        page = call("GET", "/account/activities/FILL", params=p) or []
+        fills += [{"t": f["transaction_time"], "symbol": f["symbol"], "side": f["side"], "qty": float(f["qty"]), "price": float(f["price"])} for f in page]
+        if len(page) < 100: break
+        token = page[-1]["id"]
+    h = call("GET", "/account/portfolio/history", params={"start": "2026-11-25", "timeframe": "1D"}) or {}
+    return {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "equity": float(a["equity"]), "cash": float(a["cash"]),
+            "last_equity": float(a.get("last_equity") or a["equity"]),
+            "positions": [{"symbol": p["symbol"], "qty": float(p["qty"]), "entry": float(p["avg_entry_price"]), "price": float(p["current_price"])}
+                          for p in call("GET", "/positions") or []],
+            "fills": fills,
+            "equity_by_day": [[f"{datetime.fromtimestamp(t, ET):%Y-%m-%d}", e] for t, e in zip(h.get("timestamp") or [], h.get("equity") or []) if e]}
+
+def save_state():
+    """Never let a reporting problem fail a trading run."""
+    try:
+        LOG.mkdir(exist_ok=True); (LOG / "state.json").write_text(json.dumps(build_state(), indent=1))
+    except Exception as e: log("could not save state.json:", repr(e))
 
 def step(cfg, live, day, t, syms, tried, now):
     used = today_usage(day)
@@ -493,4 +519,5 @@ if __name__ == "__main__":
             trade(cfg, a.live) if a.mode == "trade" else flatten(datetime.now(ET).date(), a.live)
         except Exception:
             import traceback; log(f"CRASH in mode {a.mode}:\n" + traceback.format_exc()); raise
+        finally: save_state()
     else: ap.error("pass --mode trade, --mode flatten or --replay DATE")

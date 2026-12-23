@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day bot</title><meta name="dash-token" content="__TOKEN__">
+<style>
+:root{color-scheme:light;--bg:#f4f5f3;--card:#fff;--ink:#191919;--mute:#5f635f;--line:#dfe2dc;--series:#257de0;--good:#00701a;--bad:#bf2526;--warn:#fff3d6;--warnink:#5c4100;--act:#1757ac;--actink:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111211;--card:#191919;--ink:#efefef;--mute:#a3a6a2;--line:#30332f;--series:#338ced;--good:#3cc452;--bad:#f58283;--warn:#3a2d0b;--warnink:#f6dc9d;--act:#84b9f3;--actink:#0c1a2b}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:16px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 12px}
+.mute{color:var(--mute)}.small{font-size:13px}.good{color:var(--good)}.bad{color:var(--bad)}
+header .small{margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.tile b{display:block;font-size:25px;font-weight:600;line-height:1.3}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:12px;align-items:start}.stack{display:grid;gap:12px;min-width:0}
+@media(max-width:960px){.cols{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--warn);color:var(--warnink);border-radius:8px;padding:10px 14px;margin-bottom:12px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mute);font-size:13px;text-align:left}th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.n{text-align:right}tr:last-child td{border-bottom:0}
+#chart{position:relative}#chart svg{display:block;width:100%;height:220px}#chart text{fill:var(--mute);font-size:12px}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);padding:4px 8px;border-radius:4px;font-size:13px;white-space:nowrap;transform:translate(-50%,-130%)}
+fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}legend{font-weight:600;padding:0;margin-bottom:4px}
+.f{display:grid;grid-template-columns:1fr 104px;gap:2px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.f small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.4}.f .err{color:var(--bad)}
+input,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--mute);border-radius:6px;padding:6px 8px;width:100%}
+input[type=checkbox]{width:22px;height:22px;justify-self:end;accent-color:var(--act)}
+.f textarea{grid-column:1/-1;min-height:76px}.changed{border-color:var(--act);box-shadow:0 0 0 1px var(--act)}[aria-invalid=true]{border-color:var(--bad)}
+button{font:inherit;font-weight:600;border-radius:6px;padding:9px 16px;border:1px solid var(--act);background:var(--act);color:var(--actink);cursor:pointer}
+button.quiet{background:none;color:var(--act)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}#msg{margin:10px 0 0}ul{margin:0;padding:0;list-style:none}li{padding:5px 0;display:flex;justify-content:space-between;gap:12px}
+</style></head><body><main>
+<header><h1>Day bot</h1><span id="mode"></span><span class="small mute" id="fresh">Loading</span></header>
+<div class="note" id="problem" hidden></div>
+<section class="tiles" id="tiles" aria-label="Results"></section>
+<div class="cols"><div class="stack">
+<section class="card"><h2>Account value at each close</h2><div id="chart"></div></section>
+<section class="card" id="opencard" hidden><h2>Open now</h2><div class="scroll"><table id="open"></table></div></section>
+<section class="card"><h2>Trades</h2><div class="scroll"><table id="trades"></table></div><p class="small mute">Stop and target appear once that day’s trading run has finished.</p></section>
+</div><div class="stack">
+<form class="card" id="form" novalidate><h2>Risk settings</h2><div id="fields"></div>
+<p class="small mute" id="worst"></p>
+<div class="row"><button id="save" disabled>Save settings</button><button type="button" class="quiet" id="undo" disabled>Undo changes</button></div>
+<p id="msg" class="small" role="status">Saved settings apply from the next trade run, at 9:40 New York time.</p></form>
+<section class="card"><h2>Last runs</h2><ul id="runs"></ul><div id="trouble" class="small"></div></section>
+</div></div></main>
+<script>
+const $=id=>document.getElementById(id),usd=v=>(v<0?'−':'')+'$'+Math.abs(v).toFixed(2),signed=v=>(v>0?'+':'')+usd(v),cls=v=>v>0?'good':v<0?'bad':'';
+const NY={timeZone:'America/New_York'},when=t=>new Date(t).toLocaleString('en-GB',{...NY,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const dayNY=t=>new Date(t).toLocaleDateString('en-CA',NY);
+const el=(tag,text,c)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(c)e.className=c;return e};
+const GROUPS=[
+['Trading',[['trading_enabled','Take new trades','bool','Off stops new buys. Leftover positions are still closed.']]],
+['Loss limits',[['max_loss_per_trade_usd','Most to lose per trade ($)','num','At the stop. A price gap can lose more.'],['max_daily_loss_usd','Most to risk per day ($)','num','Planned risk of all trades that day, added up.'],['max_trades_per_day','Trades per day','int','']]],
+['Position size',[['max_position_pct','Most of the account in one trade (%)','num',''],['cash_buffer_pct','Cash to keep aside (%)','num','']]],
+['Entry and exit',[['target_r','Profit target (times the risk)','num','1 means a $0.20 risk aims for a $0.20 gain.'],['min_risk_pct','Tightest stop allowed (% of price)','num',''],['max_chase_r','Skip if price ran past (times the risk)','num','How far above the signal price it may still buy.'],['no_entries_after','No new trades after (New York)','time','']]],
+['Stocks',[['min_price','Lowest price ($)','num',''],['max_price','Highest price ($)','num','One share must also fit in your settled cash.'],['blocked','Never trade these','tickers','Tickers separated by commas.']]]];
+const KIND={};let D=null,built=false,busy=false;
+function build(){for(const[g,fs]of GROUPS){const F=el('fieldset');F.append(el('legend',g));for(const[k,label,kind,help]of fs){KIND[k]=kind;
+ const w=el('div',null,'f'),l=el('label',label);l.htmlFor=k;const i=el(kind=='tickers'?'textarea':'input');i.id=k;
+ if(kind=='bool')i.type='checkbox';else if(kind=='time')i.type='time';else if(kind!='tickers'){i.type='number';i.step=kind=='int'?1:'any';i.inputMode='decimal'}
+ const h=el('small',help),e=el('small',null,'err');h.id=k+'-h';e.id=k+'-e';h.hidden=!help;e.hidden=true;i.setAttribute('aria-describedby',k+'-h '+k+'-e');
+ i.addEventListener('input',()=>{fail(k);mark()});w.append(l,i,h,e);F.append(w)}$('fields').append(F)}built=true}
+const read=k=>{const i=$(k);return KIND[k]=='bool'?i.checked:KIND[k]=='time'?i.value:KIND[k]=='tickers'?i.value.toUpperCase().split(/[\s,;]+/).filter(Boolean):i.value===''?null:Number(i.value)};
+const put=(k,v)=>{const i=$(k);if(KIND[k]=='bool')i.checked=v;else i.value=Array.isArray(v)?v.join(', '):v};
+const fail=(k,m)=>{$(k+'-e').textContent=m||'';$(k+'-e').hidden=!m;$(k).setAttribute('aria-invalid',!!m)};
+const diff=()=>Object.fromEntries(Object.keys(KIND).map(k=>[k,read(k)]).filter(([k,v])=>JSON.stringify(v)!=JSON.stringify(D.settings[k])));
+function mark(){const c=diff(),n=Object.keys(c).length;for(const k in KIND)$(k).classList.toggle('changed',k in c);$('save').disabled=$('undo').disabled=!n||busy;
+ const w=read('max_daily_loss_usd');$('worst').textContent=w&&D.equity?`Planned worst day: ${usd(w)}, which is ${(100*w/D.equity).toFixed(0)}% of the account.`:''}
+const reset=()=>{for(const k in KIND){put(k,D.settings[k]);fail(k)}mark()};
+$('undo').onclick=reset;
+$('form').onsubmit=async e=>{e.preventDefault();const c=diff();if(!Object.keys(c).length||busy)return;busy=true;mark();$('msg').className='small';$('msg').textContent='Saving to GitHub';
+ try{const r=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json','X-Dash-Token':document.querySelector('meta[name=dash-token]').content},body:JSON.stringify(c)}),j=await r.json();
+  if(j.errors){for(const k in j.errors)if(KIND[k])fail(k,'This '+j.errors[k]+'.');$('msg').textContent='Not saved. Fix the marked settings.';$('msg').className='small bad';document.getElementById(Object.keys(j.errors)[0])?.focus()}
+  else if(!r.ok)throw Error(j.error);else{Object.assign(D.settings,c);head();$('msg').textContent='Saved. The bot uses these from its next trade run, at 9:40 New York time. A run already in progress keeps the old ones.'}}
+ catch(x){$('msg').textContent='Not saved. '+x.message;$('msg').className='small bad'}busy=false;mark()};
+function head(){$('mode').textContent=D.settings.trading_enabled?'Taking new trades':'Paused: no new trades';$('mode').className=D.settings.trading_enabled?'good':'bad'}
+function table(t,heads,rows){t.replaceChildren();const h=t.createTHead().insertRow();heads.forEach(([x,n])=>{const c=el('th',x,n?'n':'');c.scope='col';h.append(c)});const b=t.createTBody();
+ for(const r of rows){const tr=b.insertRow();r.forEach((x,i)=>{const[v,c]=Array.isArray(x)?x:[x,''];tr.append(el('td',v,(heads[i][1]?'n ':'')+c))})}}
+function chart(pts){const box=$('chart');box.replaceChildren();if(pts.length<2){box.append(el('p','The chart appears after two trading days.','mute'));return}
+ const W=box.clientWidth,H=220,L=48,R=56,T=14,B=26,v=pts.map(p=>p[1]),span=Math.max(...v)-Math.min(...v)||1,step=[.25,.5,1,2,5,10,25,50,100,250,1000].find(s=>span/s<=4)||span/4;
+ const lo=Math.floor(Math.min(...v)/step)*step,hi=Math.ceil(Math.max(...v)/step)*step||lo+step,x=i=>L+i*(W-L-R)/(pts.length-1),y=a=>T+(hi-a)*(H-T-B)/(hi-lo||1);
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),add=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.append(e);return e};
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',`Account value from ${usd(v[0])} on ${pts[0][0]} to ${usd(v.at(-1))} on ${pts.at(-1)[0]}`);
+ for(let a=lo;a<=hi+1e-9;a+=step){add('line',{x1:L,x2:W-R,y1:y(a),y2:y(a),stroke:'var(--line)'});add('text',{x:L-8,y:y(a)+4,'text-anchor':'end'},'$'+(step<1?a.toFixed(2):a.toFixed(0)))}
+ const short=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),every=Math.max(1,Math.ceil(pts.length/(W/95)));
+ pts.forEach((p,i)=>{if(i%every==0&&(pts.length-1-i>=every*.6||i==pts.length-1))add('text',{x:x(i),y:H-6,'text-anchor':'middle'},short(p[0]))});
+ add('polyline',{points:pts.map((p,i)=>x(i)+','+y(p[1])).join(' '),fill:'none',stroke:'var(--series)','stroke-width':2,'stroke-linejoin':'round'});
+ const n=pts.length-1;add('circle',{cx:x(n),cy:y(v[n]),r:4,fill:'var(--series)',stroke:'var(--card)','stroke-width':2});add('text',{x:x(n)+9,y:y(v[n])+4,style:'fill:var(--ink);font-weight:600'},usd(v[n]));
+ const g=add('line',{y1:T,y2:H-B,stroke:'var(--mute)',visibility:'hidden'}),dot=add('circle',{r:4,fill:'var(--series)',stroke:'var(--card)','stroke-width':2,visibility:'hidden'}),tip=el('div');tip.id='tip';tip.hidden=true;box.append(svg,tip);
+ svg.onpointermove=e=>{const i=Math.max(0,Math.min(n,Math.round((e.clientX-svg.getBoundingClientRect().left-L)/((W-L-R)/n)))),d=i?v[i]-v[i-1]:0;for(const m of[g,dot])m.setAttribute('visibility','visible');g.setAttribute('x1',x(i));g.setAttribute('x2',x(i));dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(v[i]));tip.hidden=false;tip.textContent=`${short(pts[i][0])}: ${usd(v[i])}${i?' ('+signed(d)+')':''}`;tip.style.left=Math.max(80,Math.min(W-80,x(i)))+'px';tip.style.top=Math.max(38,y(v[i]))+'px'};
+ svg.onpointerleave=()=>{tip.hidden=true;for(const m of[g,dot])m.setAttribute('visibility','hidden')}}
+function draw(){const done=D.trades.filter(t=>t.closed),win=done.filter(t=>t.pl>0),loss=done.filter(t=>t.pl<0),sum=a=>a.reduce((s,t)=>s+t.pl,0),avg=a=>a.length?sum(a)/a.length:0;
+ const first=D.equity_by_day[0]?.[1],gain=D.equity!=null&&first?D.equity-first:null,today=dayNY(new Date()),td=done.filter(t=>dayNY(t.closed)==today);
+ head();$('fresh').textContent=D.updated?(D.live?'Live from Alpaca, ':'Account figures from ')+when(D.updated)+' New York time':'No account figures yet. They arrive after the next bot run.';
+ const pr=[D.problem,D.live_error&&'Live figures from Alpaca failed: '+D.live_error].filter(Boolean).join(' ');$('problem').hidden=!pr;$('problem').textContent=pr;
+ $('tiles').replaceChildren(...[['Account value',D.equity!=null?usd(D.equity):'n/a',D.cash!=null?usd(D.cash)+' in cash':''],
+  ['Since the start',gain!=null?signed(gain):'n/a',gain!=null?`${gain<0?'−':'+'}${Math.abs(100*gain/first).toFixed(1)}% from ${usd(first)}`:'',cls(gain)],
+  ['Closed today',td.length?signed(sum(td)):usd(0),`${td.length} trade${td.length==1?'':'s'} closed`,cls(sum(td))],
+  ['Wins',done.length?Math.round(100*win.length/done.length)+'%':'n/a',`${win.length} won, ${loss.length} lost`],
+  ['Average win',usd(avg(win)),`Average loss ${usd(Math.abs(avg(loss)))}`]].map(([a,b,c,k])=>{const t=el('div',null,'card tile');t.append(el('span',a,'small mute'),el('b',b,k),el('span',c,'small mute'));return t}));
+ chart(D.equity_by_day);const price=v=>v==null?'':v.toFixed(2);
+ $('opencard').hidden=!D.positions.length;table($('open'),[['Stock'],['Shares',1],['Bought at',1],['Price',1],['Stop',1],['Target',1],['Result so far',1]],D.positions.map(p=>{const t=D.trades.find(t=>t.symbol==p.symbol&&!t.closed)||{},g=(p.price-p.entry)*p.qty;return[p.symbol,p.qty,price(p.entry),price(p.price),price(t.stop),price(t.target),[signed(g),cls(g)]]}));
+ if(done.length)table($('trades'),[['Bought (New York)'],['Stock'],['Shares',1],['Bought at',1],['Sold at',1],['Stop',1],['Target',1],['Ended'],['Result',1]],done.map(t=>[when(t.opened),t.symbol,t.qty,price(t.entry),price(t.exit),price(t.stop),price(t.target),t.how,[signed(t.pl),cls(t.pl)]]));else $('trades').replaceChildren(el('caption','No closed trades yet.','mute'));
+ $('runs').replaceChildren(...[['scan','Morning scan'],['trade','Trading'],['flatten','End-of-day close']].map(([k,n])=>{const l=el('li');l.append(el('span',n),el('span',D.runs[k]?'finished '+when(D.runs[k].at):'no run yet','mute'));return l}));
+ $('trouble').replaceChildren(...(D.trouble.length?[el('p','Latest errors in the log','mute'),...D.trouble.map(x=>el('p',x))]:[]))}
+async function load(){try{const r=await fetch('/api/overview'),j=await r.json();if(!r.ok)throw Error(j.error);const dirty=D&&built&&Object.keys(diff()).length;const old=D?.settings;D=j;if(!built)build();if(dirty||busy)D.settings=old;draw();if(!dirty&&!busy)reset()}
+ catch(x){$('problem').hidden=false;$('problem').textContent='Could not load the bot’s data. '+x.message}}
+load();setInterval(()=>{if(!document.hidden)load()},60000);let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>D&&chart(D.equity_by_day),150)});
+</script></body></html>

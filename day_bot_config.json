@@ -1,4 +1,5 @@
 {
+  "trading_enabled": true,
   "budget": 1000000,
   "cash_buffer_pct": 2,
   "max_position_pct": 100,

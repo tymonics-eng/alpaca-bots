@@ -260,5 +260,30 @@ class SendOrder(unittest.TestCase):
             return None
         with unittest.mock.patch.object(d, "call", fake), self.assertRaisesRegex(RuntimeError, "403"): d.send_order(self.body)
 
+class Pause(unittest.TestCase):
+    def test_paused_closes_leftovers_but_never_trades(self):
+        now = datetime.now(d.ET); did = []
+        times = dict(open=now - timedelta(hours=1), first_entry=now, last_entry=now + timedelta(hours=1), flat_by=now + timedelta(hours=2))
+        P = unittest.mock.patch.object
+        with P(d, "call", lambda *a, **k: {"is_open": True}), P(d, "close_time", lambda day: now + timedelta(hours=3)), \
+             P(d, "session_times", lambda *a: times), P(d, "log", lambda *a: None), \
+             P(d, "flatten", lambda *a, **k: did.append(k)), P(d, "step", lambda *a: self.fail("traded while paused")):
+            d.trade(dict(CFG, trading_enabled=False), True)
+        self.assertEqual(did, [{"only_older": True}])
+
+class State(unittest.TestCase):
+    def test_reads_every_page_of_fills(self):
+        f = lambda i: {"id": str(i), "transaction_time": "2026-12-16T14:50:07Z", "symbol": "M", "side": "buy", "qty": "1", "price": "17.73"}
+        def fake(method, url, body=None, params=None):
+            if url == "/account": return {"equity": "19", "cash": "5", "last_equity": "20"}
+            if url.endswith("/FILL"): return [f(i) for i in range(100)] if "page_token" not in params else [f(100)]
+            if url.endswith("/history"): return {"timestamp": [1795654800], "equity": [21.2]}
+            return [{"symbol": "PBR", "qty": "1", "avg_entry_price": "16.35", "current_price": "16.38"}]
+        with unittest.mock.patch.object(d, "call", fake): s = d.build_state()
+        self.assertEqual((len(s["fills"]), s["equity_by_day"], s["positions"][0]["symbol"]), (101, [["2026-11-25", 21.2]], "PBR"))
+    def test_reporting_failure_never_stops_a_run(self):
+        with unittest.mock.patch.object(d, "build_state", side_effect=RuntimeError("503")), unittest.mock.patch.object(d, "log") as l:
+            d.save_state(); l.assert_called_once()
+
 if __name__ == "__main__":
     unittest.main()
