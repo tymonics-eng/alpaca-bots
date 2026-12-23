@@ -15,7 +15,7 @@ Modes:
   --replay DATE   : replay a past session from 5-minute bars and print the trades it would have made. No orders.
 Orders only with --live, only on the paper endpoint. Every order the bot sends has client_order_id "dtb-...".
 """
-import sys, os, re, json, time, csv, ssl, math, argparse, uuid, urllib.request, urllib.parse, urllib.error
+import sys, os, re, json, time, csv, ssl, math, argparse, uuid, http.client, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -154,9 +154,18 @@ def call(method, url, body=None, params=None):
             if e.code == 404: return None
             if e.code == 429 or e.code >= 500: time.sleep(3 + 2 * n); continue
             raise RuntimeError(f"{e.code} {method} {url.split('?')[0]}: {msg}")
-        except urllib.error.URLError:
+        except (OSError, http.client.HTTPException):   # URLError, read timeouts, dropped connections
             time.sleep(3)
     raise RuntimeError(f"failed {method} {url.split('?')[0]}")
+
+def send_order(body):
+    """POST one order. If the reply was lost, the order may have landed and the retry is refused as a duplicate
+    client_order_id, so look it up by that id before treating it as failed."""
+    try: return call("POST", "/orders", body)
+    except RuntimeError:
+        o = call("GET", "/orders:by_client_order_id", params={"client_order_id": body["client_order_id"]})
+        if o: return o
+        raise
 
 def bars_5m(symbols, start, end):
     out, token = {}, None
@@ -402,7 +411,7 @@ def step(cfg, live, day, t, syms, tried, now):
             f"buy {qty} ~{plan['entry']:.2f} stop {plan['stop']:.2f} target {plan['target']:.2f} risk ${risk_usd} (bound by {binding})")
         if not live:
             log("DRY: would send", json.dumps(body)); record([s, "buy", qty, plan["entry"], plan["stop"], plan["target"], risk_usd, "dry", "", binding]); return
-        o = call("POST", "/orders", body); o = wait_fill(o["id"])
+        o = send_order(body); o = wait_fill(o["id"])
         log(f"{s} order {o.get('status')} {o.get('filled_qty')} @ {o.get('filled_avg_price')}")
         record([s, "buy", qty, plan["entry"], plan["stop"], plan["target"], risk_usd, o.get("status"), o.get("filled_avg_price"), binding])
         return   # one entry per pass; the next pass re-reads cash and limits

@@ -227,5 +227,38 @@ class Flatten(unittest.TestCase):
         self.run_with(fake)
         self.assertEqual(fake.sold, []); self.assertTrue(any("market closed" in l for l in self.logs))
 
+class Response:
+    def __init__(self, text): self.text = text
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def read(self): return self.text.encode()
+
+class Network(unittest.TestCase):
+    """Dec 18: a read timeout (TimeoutError, not URLError) escaped call() and ended the trade job."""
+    def run_call(self, *replies):
+        opened = unittest.mock.Mock(side_effect=list(replies))
+        with unittest.mock.patch.object(d, "H", {}), unittest.mock.patch.object(d.time, "sleep", lambda s: None), \
+             unittest.mock.patch.object(d.urllib.request, "urlopen", opened):
+            return d.call("GET", "/clock"), opened.call_count
+    def test_read_timeout_is_retried(self):
+        self.assertEqual(self.run_call(TimeoutError("The read operation timed out"), Response('{"is_open": true}')), ({"is_open": True}, 2))
+    def test_dropped_connection_is_retried(self):
+        self.assertEqual(self.run_call(ConnectionResetError(), d.http.client.IncompleteRead(b""), Response("{}")), ({}, 3))
+    def test_lasting_outage_is_a_runtime_error(self):      # the kind the trade loop logs and survives
+        with self.assertRaises(RuntimeError): self.run_call(*[TimeoutError()] * 5)
+
+class SendOrder(unittest.TestCase):
+    body = {"symbol": "NU", "client_order_id": "dtb-20261223-NU-r30-abc123"}
+    def test_order_that_landed_before_the_timeout_is_found(self):
+        def fake(method, url, body=None, params=None):
+            if method == "POST": raise RuntimeError("422 client_order_id must be unique")
+            self.assertEqual(params, {"client_order_id": self.body["client_order_id"]}); return {"id": "o1"}
+        with unittest.mock.patch.object(d, "call", fake): self.assertEqual(d.send_order(self.body), {"id": "o1"})
+    def test_refused_order_keeps_its_error(self):
+        def fake(method, url, body=None, params=None):
+            if method == "POST": raise RuntimeError("403 insufficient buying power")
+            return None
+        with unittest.mock.patch.object(d, "call", fake), self.assertRaisesRegex(RuntimeError, "403"): d.send_order(self.body)
+
 if __name__ == "__main__":
     unittest.main()
