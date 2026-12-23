@@ -25,3 +25,6 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-22T14:50:06+00:00,AGLT,buy,1,16.35,15.7,17.0,0.65,filled,16.25,max loss
 2026-12-22T14:55:10+00:00,AI,buy,3,4.91,4.83,4.99,0.24,filled,4.91,position cap
 2026-12-22T18:05:09+00:00,VISN,buy,4,4.57,4.51,4.62,0.24,filled,4.57,position cap
+2026-12-23T14:50:09+00:00,ASPI,buy,6,2.96,2.83,3.09,0.78,filled,2.95,position cap
+2026-12-23T15:20:10+00:00,ATER,buy,5,3.47,3.4,3.54,0.35,filled,3.49,position cap
+2026-12-23T16:10:05+00:00,PBR,buy,1,16.34,16.2,16.49,0.14,filled,16.35,position cap
