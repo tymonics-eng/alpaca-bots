@@ -1,0 +1,28 @@
+name: insider-retest
+# Research only: downloads historical prices to retest one trading idea. Places no orders. Started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: "smoke (data check) or full (the test)", required: true, default: "smoke", type: choice, options: [smoke, full] }
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults: { run: { working-directory: research/insider_retest } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pandas
+      - run: python -m unittest test_retest
+      - name: Retest
+        env:
+          APCA_API_KEY_ID: ${{ secrets.DAY_KEY_ID || secrets.FAST_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.DAY_SECRET || secrets.FAST_SECRET }}
+          WHAT: ${{ inputs.what }}
+        run: python retest.py "$WHAT"
+      - uses: actions/upload-artifact@v4
+        if: inputs.what == 'full'
+        with: { name: insider-retest, path: "research/insider_retest/results.json\nresearch/insider_retest/trades.csv" }
