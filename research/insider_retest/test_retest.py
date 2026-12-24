@@ -1,4 +1,5 @@
-import unittest
+import json, tempfile, unittest
+from pathlib import Path
 from unittest import mock
 import numpy as np, pandas as pd
 import retest as r
@@ -51,6 +52,11 @@ class T(unittest.TestCase):
         with mock.patch.object(r, "get", lambda p: pages.pop(0)): self.assertEqual(r.bars(["A"], "1Day", "", "", ""), {"A": [1, 2]})
     def test_pass_mark(self):
         s = {"t": 3, "at_double_cost_pct": .1, "vs_spy_pct": .1}; self.assertTrue(r.passes(s)); self.assertFalse(r.passes({**s, "t": 2.95})); self.assertFalse(r.passes(None))
+    def test_full_run_saves_results(self):
+        x = self.rows()["AAA"]; many = [{**x, "sym": f"S{k}", "filed": "2023-01-02"} for k in range(60)]; avg = {d: .02 for d in DAYS}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(r, "HERE", Path(d)), mock.patch.object(r, "candidates", lambda *a: many), mock.patch.object(r, "average_stock", lambda *a: avg), mock.patch("builtins.print"):
+            (Path(d) / "events.csv").write_text("sym,filed\nAAA,2023-01-02\n"); (Path(d) / "universe.txt").write_text("AAA\n"); r.main("full")
+            b = json.loads((Path(d) / "results.json").read_text()); self.assertEqual(b["priced"]["0935"], 60); self.assertEqual(b["results"]["0935"]["2022 on"]["trades"], 60)
     def test_no_order_code(self):
         s = open(r.__file__).read(); self.assertNotIn("/v2/orders", s); self.assertNotIn("api.alpaca.markets", s)
 

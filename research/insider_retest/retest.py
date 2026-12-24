@@ -158,7 +158,7 @@ def main(what):
         starts = ["2016-01-01", "2023-04-01"] if what == "smoke" else [d.strftime("%Y-%m-%d") for d in pd.date_range("2016-01-01", by.index.max(), freq="QS")] + [shift((pd.Timestamp(by.index.max()) + pd.offsets.QuarterBegin(startingMonth=1)).strftime("%Y-%m-%d"), 0)]
         base = {}
         for s in sorted(set(starts)): base.update(average_stock(s, universe, pool))
-    print(dict(asked)); found = {h: sum(np.isfinite(r[h]) for r in rows) for h in [*ENTRIES, "late"]}; print(len(rows), "candidates; with a price by entry:", found, "; stopped trading while held:", sum(r["vanished"] for r in rows), "; days with an average:", len(base))
+    print(dict(asked)); found = {h: int(sum(np.isfinite(r[h]) for r in rows)) for h in [*ENTRIES, "late"]}; print(len(rows), "candidates; with a price by entry:", found, "; stopped trading while held:", sum(r["vanished"] for r in rows), "; days with an average:", len(base))
     if what == "smoke": return
     out = {"data": dict(asked), "priced": found, "results": {}}
     for how in [*ENTRIES, "late"]:
