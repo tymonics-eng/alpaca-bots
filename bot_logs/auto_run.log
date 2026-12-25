@@ -739,3 +739,23 @@ Target portfolio:
 
 Orders (0 sells, 0 buys), held now $17.50:
   none: the portfolio is already within $1 of target.
+
+=== TREND MODE 2026-12-25 15:46:23 | market open: False | stake $18.68 (started $20.00) ===
+Signal date: 2026-12-24 | tranche rebalance on this signal: no
+Target portfolio:
+  IEF    36.60%   $    6.84
+  XLP     9.21%   $    1.72
+  XLV     8.53%   $    1.59
+  XLB     8.32%   $    1.55
+  XLU     8.13%   $    1.52
+  XLF     7.12%   $    1.33
+  XLE     6.49%   $    1.21
+  XLY     5.49%   $    1.03
+  XLI     3.65%   $    0.68
+  DIA     2.65%   $    0.50
+  IWM     2.02%   $    0.38
+  SPY     1.79%   $    0.33
+
+Orders (0 sells, 0 buys), held now $17.51:
+  none: the portfolio is already within $1 of target.
+  market closed, so nothing is sent. Run again during market hours.
