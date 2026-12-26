@@ -128,7 +128,8 @@ class Timing(unittest.TestCase):
 
 class AllIn(unittest.TestCase):
     def test_uses_all_settled_cash(self):
-        cfg = d.load_cfg(str(d.HERE / "day_bot_config.json"))
+        # The dashboard can change these three, so the test sets its own values.
+        cfg = dict(d.load_cfg(str(d.HERE / "day_bot_config.json")), max_loss_per_trade_usd=1.0, cash_buffer_pct=2, max_position_pct=100)
         self.assertEqual(d.size({"entry": 6.90, "risk": 0.12}, cfg, 21.20, 21.20)[0], 3)     # $20.70 of $21.20
         self.assertEqual(d.size({"entry": 20.50, "risk": 0.30}, cfg, 21.20, 21.20)[0], 1)
         self.assertEqual(d.size({"entry": 21.00, "risk": 0.30}, cfg, 21.20, 21.20)[0], 0)          # over the 2% buffer
