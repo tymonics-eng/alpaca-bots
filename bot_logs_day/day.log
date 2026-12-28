@@ -811,3 +811,4 @@ TimeoutError: The read operation timed out
 2026-12-28 15:25:03 UTC SERV triggered, skipped: size 0, bound by cash (order $0.00 under $5)
 2026-12-28 20:20:24 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-28 20:20:24 UTC day bot done
+2026-12-28 20:50:22 UTC flatten: nothing of the bot's is open
