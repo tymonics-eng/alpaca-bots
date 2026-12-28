@@ -28,3 +28,4 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-23T14:50:09+00:00,ASPI,buy,6,2.96,2.83,3.09,0.78,filled,2.95,position cap
 2026-12-23T15:20:10+00:00,ATER,buy,5,3.47,3.4,3.54,0.35,filled,3.49,position cap
 2026-12-23T16:10:05+00:00,PBR,buy,1,16.34,16.2,16.49,0.14,filled,16.35,position cap
+2026-12-28T14:40:33+00:00,PBR,sell,1,,,,,filled,16.39,left over from an earlier day (bought 20261223)

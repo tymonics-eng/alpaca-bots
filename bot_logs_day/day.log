@@ -804,3 +804,10 @@ TimeoutError: The read operation timed out
 2026-12-23 19:25:04 UTC UPST triggered, skipped: size 0, bound by cash (order $0.00 under $5)
 2026-12-23 20:20:22 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-23 20:20:22 UTC day bot done
+2026-12-28 14:40:23 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-28 14:40:33 UTC FLAT PBR 1: filled @ 16.39 (left over from an earlier day (bought 20261223))
+2026-12-28 14:45:33 UTC scanner watchlist 2026-12-28 09:00 ET (2026-12-24 close): 387 setups
+2026-12-28 14:45:34 UTC settled cash 2.51; universe: 5 symbols priced $2.0-$2.46: CSAI SERV GTM XHLD CLVT
+2026-12-28 15:25:03 UTC SERV triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-28 20:20:24 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-28 20:20:24 UTC day bot done
