@@ -839,3 +839,5 @@ TimeoutError: The read operation timed out
 2026-12-29 16:20:04 UTC VOD triggered 11:20 at 16.09, skipped: stop too tight (0.06 a share)
 2026-12-29 20:20:30 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-29 20:20:30 UTC day bot done
+2026-12-29 20:50:21 UTC cancel limit order DSX 8ccf0d5e
+2026-12-29 20:50:41 UTC FLAT DSX 6: filled @ 2.88 (flat by close)

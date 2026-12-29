@@ -1,16 +1,9 @@
 {
- "updated": "2026-12-29T20:20:31+00:00",
+ "updated": "2026-12-29T20:50:42+00:00",
  "equity": 18.77,
- "cash": 1.49,
+ "cash": 18.77,
  "last_equity": 18.88,
- "positions": [
-  {
-   "symbol": "DSX",
-   "qty": 6.0,
-   "entry": 2.84,
-   "price": 2.88
-  }
- ],
+ "positions": [],
  "fills": [
   {
    "t": "2026-11-27T14:50:05.585252Z",
@@ -592,6 +585,20 @@
    "side": "buy",
    "qty": 1.0,
    "price": 2.84
+  },
+  {
+   "t": "2026-12-29T20:50:39.279778Z",
+   "symbol": "DSX",
+   "side": "sell",
+   "qty": 3.0,
+   "price": 2.88
+  },
+  {
+   "t": "2026-12-29T20:50:41.702803Z",
+   "symbol": "DSX",
+   "side": "sell",
+   "qty": 3.0,
+   "price": 2.88
   }
  ],
  "equity_by_day": [

@@ -31,3 +31,4 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-28T14:40:33+00:00,PBR,sell,1,,,,,filled,16.39,left over from an earlier day (bought 20261223)
 2026-12-29T14:50:06+00:00,GTM,buy,7,2.44,2.4,2.49,0.28,filled,2.45,position cap
 2026-12-29T15:20:06+00:00,DSX,buy,6,2.85,2.79,2.9,0.36,filled,2.84,position cap
+2026-12-29T20:50:41+00:00,DSX,sell,6,,,,,filled,2.88,flat by close
