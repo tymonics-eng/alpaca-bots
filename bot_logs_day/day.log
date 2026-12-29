@@ -812,3 +812,30 @@ TimeoutError: The read operation timed out
 2026-12-28 20:20:24 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-28 20:20:24 UTC day bot done
 2026-12-28 20:50:22 UTC flatten: nothing of the bot's is open
+2026-12-29 14:40:30 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-29 14:40:30 UTC no leftover positions from earlier days
+2026-12-29 14:45:30 UTC scanner watchlist 2026-12-29 09:00 ET (2026-12-28 close): 338 setups
+2026-12-29 14:45:32 UTC settled cash 18.88; universe: 139 symbols priced $2.0-$18.50: USAR WULF CLF BB RIOT UUUU DKNG FIG BBWI BDAI CPNG SPPL RIG SKYD ALM EHGO COLD MAT GGB OTF UAMY NLST TMC RUN PLAY CPRI EXK CARS GENI VOD DNN CMPS EBC IBRX NAT SFNC DEI LBTYA AI SPEG
+2026-12-29 14:50:04 UTC GTM TRIGGER 09:50 close 2.44 > range high 2.43; buy 7 ~2.44 stop 2.40 target 2.49 risk $0.28 (bound by position cap)
+2026-12-29 14:50:06 UTC GTM order filled 7 @ 2.45
+2026-12-29 14:50:21 UTC DNN triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 14:50:21 UTC OTF triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 14:50:21 UTC NAT triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 14:50:21 UTC RUN triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 14:50:21 UTC GGB triggered 09:50 at 4.46, skipped: stop too tight (0.01 a share)
+2026-12-29 14:55:04 UTC USAR triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 14:55:04 UTC ALOY triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 14:55:04 UTC MPT triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 14:55:04 UTC CLF triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 15:05:04 UTC ALM triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 15:05:04 UTC EXK triggered 10:05 at 8.42, skipped: stop too tight (0.04 a share)
+2026-12-29 15:10:04 UTC SGLY triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 15:10:04 UTC AREC triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 15:20:04 UTC DSX TRIGGER 10:20 close 2.85 > range high 2.83; buy 6 ~2.85 stop 2.79 target 2.90 risk $0.36 (bound by position cap)
+2026-12-29 15:20:06 UTC DSX order filled 6 @ 2.84
+2026-12-29 15:30:04 UTC NLST triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 15:35:04 UTC AI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 16:10:04 UTC BB triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-29 16:20:04 UTC VOD triggered 11:20 at 16.09, skipped: stop too tight (0.06 a share)
+2026-12-29 20:20:30 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-29 20:20:30 UTC day bot done

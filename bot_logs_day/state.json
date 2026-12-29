@@ -1,9 +1,16 @@
 {
- "updated": "2026-12-28T20:50:23+00:00",
- "equity": 18.9,
- "cash": 18.9,
- "last_equity": 18.89,
- "positions": [],
+ "updated": "2026-12-29T20:20:31+00:00",
+ "equity": 18.77,
+ "cash": 1.49,
+ "last_equity": 18.88,
+ "positions": [
+  {
+   "symbol": "DSX",
+   "qty": 6.0,
+   "entry": 2.84,
+   "price": 2.88
+  }
+ ],
  "fills": [
   {
    "t": "2026-11-27T14:50:05.585252Z",
@@ -536,6 +543,55 @@
    "side": "sell",
    "qty": 1.0,
    "price": 16.39
+  },
+  {
+   "t": "2026-12-29T14:50:05.358473Z",
+   "symbol": "GTM",
+   "side": "buy",
+   "qty": 6.0,
+   "price": 2.45
+  },
+  {
+   "t": "2026-12-29T14:50:06.414181Z",
+   "symbol": "GTM",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 2.45
+  },
+  {
+   "t": "2026-12-29T15:19:51.084824Z",
+   "symbol": "GTM",
+   "side": "sell",
+   "qty": 2.0,
+   "price": 2.4
+  },
+  {
+   "t": "2026-12-29T15:19:51.673563Z",
+   "symbol": "GTM",
+   "side": "sell",
+   "qty": 5.0,
+   "price": 2.4
+  },
+  {
+   "t": "2026-12-29T15:20:04.749115Z",
+   "symbol": "DSX",
+   "side": "buy",
+   "qty": 2.0,
+   "price": 2.84
+  },
+  {
+   "t": "2026-12-29T15:20:06.028859Z",
+   "symbol": "DSX",
+   "side": "buy",
+   "qty": 3.0,
+   "price": 2.84
+  },
+  {
+   "t": "2026-12-29T15:20:06.656528Z",
+   "symbol": "DSX",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 2.84
   }
  ],
  "equity_by_day": [
