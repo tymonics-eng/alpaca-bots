@@ -865,3 +865,4 @@ TimeoutError: The read operation timed out
 2026-12-30 18:35:05 UTC WEN order filled 1 @ 9.81
 2026-12-30 20:20:22 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-30 20:20:22 UTC day bot done
+2026-12-30 20:50:20 UTC flatten: nothing of the bot's is open

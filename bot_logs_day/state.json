@@ -1,16 +1,9 @@
 {
- "updated": "2026-12-30T20:20:22+00:00",
- "equity": 18.09,
- "cash": 8.25,
+ "updated": "2026-12-30T20:50:20+00:00",
+ "equity": 18.13,
+ "cash": 18.13,
  "last_equity": 18.75,
- "positions": [
-  {
-   "symbol": "WEN",
-   "qty": 1.0,
-   "entry": 9.81,
-   "price": 9.835
-  }
- ],
+ "positions": [],
  "fills": [
   {
    "t": "2026-11-27T14:50:05.585252Z",
@@ -641,6 +634,13 @@
    "side": "buy",
    "qty": 1.0,
    "price": 9.81
+  },
+  {
+   "t": "2026-12-30T20:43:47.72978Z",
+   "symbol": "WEN",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 9.88
   }
  ],
  "equity_by_day": [
