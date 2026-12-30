@@ -1,9 +1,16 @@
 {
- "updated": "2026-12-29T20:50:42+00:00",
- "equity": 18.77,
- "cash": 18.77,
- "last_equity": 18.88,
- "positions": [],
+ "updated": "2026-12-30T20:20:22+00:00",
+ "equity": 18.09,
+ "cash": 8.25,
+ "last_equity": 18.75,
+ "positions": [
+  {
+   "symbol": "WEN",
+   "qty": 1.0,
+   "entry": 9.81,
+   "price": 9.835
+  }
+ ],
  "fills": [
   {
    "t": "2026-11-27T14:50:05.585252Z",
@@ -599,6 +606,41 @@
    "side": "sell",
    "qty": 3.0,
    "price": 2.88
+  },
+  {
+   "t": "2026-12-30T14:50:05.023026Z",
+   "symbol": "KODK",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 11.59
+  },
+  {
+   "t": "2026-12-30T14:50:21.293666Z",
+   "symbol": "ALOY",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 5.29
+  },
+  {
+   "t": "2026-12-30T15:34:25.862626Z",
+   "symbol": "ALOY",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 5.06
+  },
+  {
+   "t": "2026-12-30T15:41:39.978936Z",
+   "symbol": "KODK",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 11.13
+  },
+  {
+   "t": "2026-12-30T18:35:04.865033Z",
+   "symbol": "WEN",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 9.81
   }
  ],
  "equity_by_day": [

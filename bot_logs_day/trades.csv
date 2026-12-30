@@ -32,3 +32,6 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-29T14:50:06+00:00,GTM,buy,7,2.44,2.4,2.49,0.28,filled,2.45,position cap
 2026-12-29T15:20:06+00:00,DSX,buy,6,2.85,2.79,2.9,0.36,filled,2.84,position cap
 2026-12-29T20:50:41+00:00,DSX,sell,6,,,,,filled,2.88,flat by close
+2026-12-30T14:50:05+00:00,KODK,buy,1,11.59,11.13,12.05,0.46,filled,11.59,position cap
+2026-12-30T14:50:22+00:00,ALOY,buy,1,5.27,5.07,5.47,0.2,filled,5.29,cash
+2026-12-30T18:35:05+00:00,WEN,buy,1,9.81,9.74,9.88,0.07,filled,9.81,position cap

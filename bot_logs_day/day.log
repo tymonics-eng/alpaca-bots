@@ -841,3 +841,27 @@ TimeoutError: The read operation timed out
 2026-12-29 20:20:30 UTC day bot done
 2026-12-29 20:50:21 UTC cancel limit order DSX 8ccf0d5e
 2026-12-29 20:50:41 UTC FLAT DSX 6: filled @ 2.88 (flat by close)
+2026-12-30 14:40:21 UTC day bot start live=True close=16:00 entries 09:45-15:30 flat_by 15:55 ET
+2026-12-30 14:40:21 UTC no leftover positions from earlier days
+2026-12-30 14:45:21 UTC scanner watchlist 2026-12-30 09:00 ET (2026-12-29 close): 400 setups
+2026-12-30 14:45:22 UTC settled cash 18.75; universe: 149 symbols priced $2.0-$18.38: CRML RIVN CLF BB CPNG CAG FIG XE SGLY AVAH ALM VOD LYG BBWI INFQ ITUB RUN MBLY SG CRGY WEN NLST ABUS EXK LBTYA PK NAT PTEN BRBR TALO CSAI ARRY EBC FSK DOLE SFNC AMPX GENI ALOY CPRI
+2026-12-30 14:50:03 UTC KODK TRIGGER 09:50 close 11.59 > range high 11.37; buy 1 ~11.59 stop 11.13 target 12.05 risk $0.46 (bound by position cap)
+2026-12-30 14:50:05 UTC KODK order filled 1 @ 11.59
+2026-12-30 14:50:20 UTC ALOY TRIGGER 09:50 close 5.26 > range high 5.19; buy 1 ~5.27 stop 5.07 target 5.47 risk $0.2 (bound by cash)
+2026-12-30 14:50:22 UTC ALOY order filled 1 @ 5.29
+2026-12-30 14:55:03 UTC BB triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 14:55:03 UTC CLVT triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 14:55:03 UTC AI triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 14:55:03 UTC FIG triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 14:55:03 UTC PCT triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 14:55:03 UTC NAT triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 14:55:03 UTC HAFN triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 15:00:03 UTC ALM triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 15:00:03 UTC ABUS triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 15:00:03 UTC INFQ triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 15:10:03 UTC CLF triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 15:20:03 UTC ALLT triggered, skipped: size 0, bound by cash (order $0.00 under $5)
+2026-12-30 18:35:03 UTC WEN TRIGGER 13:35 close 9.81 > range high 9.78; buy 1 ~9.81 stop 9.74 target 9.88 risk $0.07 (bound by position cap)
+2026-12-30 18:35:05 UTC WEN order filled 1 @ 9.81
+2026-12-30 20:20:22 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
+2026-12-30 20:20:22 UTC day bot done
