@@ -1,9 +1,16 @@
 {
- "updated": "2026-12-30T20:50:20+00:00",
- "equity": 18.13,
- "cash": 18.13,
- "last_equity": 18.75,
- "positions": [],
+ "updated": "2026-12-31T20:20:18+00:00",
+ "equity": 18.08,
+ "cash": 5.26,
+ "last_equity": 18.11,
+ "positions": [
+  {
+   "symbol": "RIVN",
+   "qty": 1.0,
+   "entry": 12.75,
+   "price": 12.815
+  }
+ ],
  "fills": [
   {
    "t": "2026-11-27T14:50:05.585252Z",
@@ -641,6 +648,69 @@
    "side": "sell",
    "qty": 1.0,
    "price": 9.88
+  },
+  {
+   "t": "2026-12-31T14:50:04.942898Z",
+   "symbol": "FNKO",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 7.29
+  },
+  {
+   "t": "2026-12-31T14:50:06.672464Z",
+   "symbol": "FNKO",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 7.29
+  },
+  {
+   "t": "2026-12-31T15:45:02.56639Z",
+   "symbol": "FNKO",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 7.18
+  },
+  {
+   "t": "2026-12-31T15:45:03.499428Z",
+   "symbol": "FNKO",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 7.18
+  },
+  {
+   "t": "2026-12-31T17:30:05.415796Z",
+   "symbol": "IBRX",
+   "side": "buy",
+   "qty": 3.0,
+   "price": 3.63
+  },
+  {
+   "t": "2026-12-31T17:30:06.477077Z",
+   "symbol": "IBRX",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 3.63
+  },
+  {
+   "t": "2026-12-31T17:57:56.504846Z",
+   "symbol": "IBRX",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 3.66
+  },
+  {
+   "t": "2026-12-31T17:57:57.598295Z",
+   "symbol": "IBRX",
+   "side": "sell",
+   "qty": 3.0,
+   "price": 3.66
+  },
+  {
+   "t": "2026-12-31T19:05:04.966048Z",
+   "symbol": "RIVN",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 12.75
   }
  ],
  "equity_by_day": [

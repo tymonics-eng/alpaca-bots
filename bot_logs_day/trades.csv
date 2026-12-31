@@ -35,3 +35,6 @@ time_utc,symbol,side,qty,entry,stop,target,risk_usd,status,fill,note
 2026-12-30T14:50:05+00:00,KODK,buy,1,11.59,11.13,12.05,0.46,filled,11.59,position cap
 2026-12-30T14:50:22+00:00,ALOY,buy,1,5.27,5.07,5.47,0.2,filled,5.29,cash
 2026-12-30T18:35:05+00:00,WEN,buy,1,9.81,9.74,9.88,0.07,filled,9.81,position cap
+2026-12-31T14:50:08+00:00,FNKO,buy,2,7.29,7.19,7.39,0.2,filled,7.29,position cap
+2026-12-31T17:30:06+00:00,IBRX,buy,4,3.62,3.59,3.66,0.16,filled,3.63,position cap
+2026-12-31T19:05:06+00:00,RIVN,buy,1,12.74,12.6,12.89,0.14,filled,12.75,position cap
