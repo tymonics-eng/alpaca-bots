@@ -1,16 +1,9 @@
 {
- "updated": "2026-12-31T20:20:18+00:00",
- "equity": 18.08,
- "cash": 5.26,
+ "updated": "2026-12-31T20:50:25+00:00",
+ "equity": 18.15,
+ "cash": 18.15,
  "last_equity": 18.11,
- "positions": [
-  {
-   "symbol": "RIVN",
-   "qty": 1.0,
-   "entry": 12.75,
-   "price": 12.815
-  }
- ],
+ "positions": [],
  "fills": [
   {
    "t": "2026-11-27T14:50:05.585252Z",
@@ -711,6 +704,13 @@
    "side": "buy",
    "qty": 1.0,
    "price": 12.75
+  },
+  {
+   "t": "2026-12-31T20:29:28.32025Z",
+   "symbol": "RIVN",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 12.89
   }
  ],
  "equity_by_day": [
