@@ -888,3 +888,4 @@ TimeoutError: The read operation timed out
 2026-12-31 20:20:17 UTC run budget reached; brackets stay at the broker, the flatten job closes the rest
 2026-12-31 20:20:17 UTC day bot done
 2026-12-31 20:50:24 UTC flatten: nothing of the bot's is open
+2027-01-01 14:40:16 UTC market holiday, nothing to do
