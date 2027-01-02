@@ -282,6 +282,15 @@ class State(unittest.TestCase):
             return [{"symbol": "PBR", "qty": "1", "avg_entry_price": "16.35", "current_price": "16.38"}]
         with unittest.mock.patch.object(d, "call", fake): s = d.build_state()
         self.assertEqual((len(s["fills"]), s["equity_by_day"], s["positions"][0]["symbol"]), (101, [["2026-11-25", 21.2]], "PBR"))
+    def test_equity_history_reaches_today(self):      # without an end, Alpaca stops one month after the start
+        seen = {}
+        def fake(method, url, body=None, params=None):
+            if url == "/account": return {"equity": "19", "cash": "5"}
+            if url.endswith("/history"): seen.update(params)
+            return []
+        with unittest.mock.patch.object(d, "call", fake): d.build_state()
+        end = datetime.fromisoformat(seen["end"].replace("Z", "+00:00"))
+        self.assertLess(abs(datetime.now(end.tzinfo) - end), timedelta(minutes=1)); self.assertNotIn("period", seen)
     def test_reporting_failure_never_stops_a_run(self):
         with unittest.mock.patch.object(d, "build_state", side_effect=RuntimeError("503")), unittest.mock.patch.object(d, "log") as l:
             d.save_state(); l.assert_called_once()

@@ -389,7 +389,8 @@ def build_state(since="2026-11-27"):
         fills += [{"t": f["transaction_time"], "symbol": f["symbol"], "side": f["side"], "qty": float(f["qty"]), "price": float(f["price"])} for f in page]
         if len(page) < 100: break
         token = page[-1]["id"]
-    h = call("GET", "/account/portfolio/history", params={"start": "2026-11-25", "timeframe": "1D"}) or {}
+    # Without an end, Alpaca returns only one month from the start and the chart freezes.
+    h = call("GET", "/account/portfolio/history", params={"start": "2026-11-25", "end": f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}", "timeframe": "1D"}) or {}
     return {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "equity": float(a["equity"]), "cash": float(a["cash"]),
             "last_equity": float(a.get("last_equity") or a["equity"]),
             "positions": [{"symbol": p["symbol"], "qty": float(p["qty"]), "entry": float(p["avg_entry_price"]), "price": float(p["current_price"])}
